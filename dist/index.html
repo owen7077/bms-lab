@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#040b0f">
 <meta name="description" content="BMS Lab · Đề tài 90, Vật lý 3 tại HCMUTE. Tách lớp cell Li-ion và bo mạch BMS trong không gian 3D, xem chu kỳ nạp xả và đối chiếu kết quả của nhóm trên 12 cell P42A.">
-<title>BMS Lab 4.1 — Hệ thống quản lý pin</title>
+<title>BMS Lab 5.0 — Hệ thống quản lý pin</title>
 <link rel="icon" href="media/mark.svg" type="image/svg+xml">
 <link rel="preload" as="font" type="font/woff" href="fonts/Manrope_700Bold.woff" crossorigin>
 <link rel="preload" as="image" href="media/cell.webp">
@@ -20,9 +20,11 @@
 <script defer src="lab.js"></script>
 <link rel="stylesheet" href="anatomy.css">
 <link rel="stylesheet" href="viewer41.css">
-<script defer src="hardware41.js"></script>
-<script defer src="studio41.js"></script>
-<script defer src="model41.js"></script>
+<link rel="stylesheet" href="story5.css">
+<script defer src="hardware5.js"></script>
+<script defer src="studio5.js"></script>
+<script defer src="story5.js"></script>
+<script defer src="model5.js"></script>
 <script defer src="motion.js"></script>
 </head>
 <body>
@@ -62,6 +64,7 @@
   <div data-dock-frame class="nav-frame">
    <nav id="navigation" aria-label="Nội dung chính">
     <a href="#tong-quan" data-dock-item aria-current="location">Tổng quan</a>
+    <a href="#hanh-trinh" data-dock-item>Hành trình</a>
     <a href="#cau-tao" data-dock-item>Cấu tạo</a>
     <a href="#mo-phong" data-dock-item>Mô phỏng</a>
     <a href="#nghien-cuu" data-dock-item>Nghiên cứu</a>
@@ -110,13 +113,40 @@
    </div>
   </div>
   <div class="hero-foot wrap">
-   <a href="#cau-tao" class="scroll-hint"><svg class="ico"><use href="#mouse"/></svg>Cuộn để khám phá</a>
+   <a href="#hanh-trinh" class="scroll-hint"><svg class="ico"><use href="#mouse"/></svg>Cuộn để xem hành trình 3D</a>
    <div class="slide-controls">
     <span class="slide-name" aria-live="polite">Cell pin Li-ion</span>
     <div class="steps" role="group" aria-label="Chọn hình minh họa"><button aria-label="Cell pin Li-ion" aria-pressed="true"></button><button aria-label="Bo mạch BMS" aria-pressed="false"></button><button aria-label="Mô-đun pin" aria-pressed="false"></button></div>
     <button class="circle" id="tour" aria-label="Tự động chuyển cảnh" title="Tự động chuyển cảnh"><svg class="ico"><use href="#play"/></svg></button>
     <button class="circle" id="previous" aria-label="Hình trước"><svg class="ico"><use href="#prev"/></svg></button>
     <button class="circle" id="nextSlide" aria-label="Hình tiếp theo"><svg class="ico"><use href="#next"/></svg></button>
+   </div>
+  </div>
+ </section>
+ <section id="hanh-trinh" aria-label="Hành trình 3D từ cell pin đến hệ thống quản lý pin">
+  <div class="film">
+   <div class="film-body wrap">
+    <div class="scene-copy">
+     <div class="scene-tag"><i></i>Hành trình 3D <span id="shotNo">01 / 07</span></div>
+     <div id="sceneWords">
+      <h2 id="sceneName">Một cell <em>Li-ion.</em></h2>
+      <p id="sceneCaption">Từ một cell hình trụ đến hệ pin gồm tám cell, BMS theo dõi những gì?</p>
+     </div>
+     <div class="scene-actions">
+      <button id="shotSource" aria-haspopup="dialog" aria-controls="evidence"><svg class="ico"><use href="#book"/></svg>Nguồn 3D</button>
+      <a id="shotSkip" href="#cau-tao">Đến mô hình <svg class="ico"><use href="#next"/></svg></a>
+     </div>
+    </div>
+    <div id="cinema" role="img" aria-label="Cell pin Li-ion 21700">
+     <div id="filmObject"><img src="media/cell.webp" alt=""></div>
+     <canvas id="filmInk" aria-hidden="true"></canvas>
+    </div>
+   </div>
+   <div class="film-rail wrap">
+    <div class="rail-meta"><span id="filmHint"><svg class="ico"><use href="#mouse"/></svg><span>Cuộn hoặc chọn cảnh</span></span>
+     <div class="film-steps"><button id="filmPrev" aria-label="Cảnh trước"><svg class="ico"><use href="#prev"/></svg></button><button id="filmNext" aria-label="Cảnh tiếp"><svg class="ico"><use href="#next"/></svg></button></div>
+    </div>
+    <div class="film-chapters" role="group" aria-label="Chọn cảnh 3D"></div>
    </div>
   </div>
  </section>
@@ -176,7 +206,7 @@
       <p class="kicker"><i></i>Chẩn đoán trạng thái pin</p>
       <h2>Từ cell pin<br> đến <em>BMS.</em></h2>
       <p class="note">Hai mô hình minh họa nguyên lý. Độ dày các lớp và khoảng cách giữa các bộ phận được điều chỉnh để dễ quan sát.</p>
-      <div class="versions"><span>BMS Lab · V4.1</span><a id="pastVersion" href="v4.html" target="_blank" rel="noopener">Mở bản V4.0 ↗</a></div>
+      <div class="versions"><span>BMS Lab · V5.0</span><a id="past41" href="v41.html" target="_blank" rel="noopener">Mở bản V4.1 ↗</a><a id="pastVersion" href="v4.html" target="_blank" rel="noopener">Mở bản V4.0 ↗</a></div>
      </div>
      <div id="layers" class="accordion">
       <details open><summary><svg class="ico"><use href="#layerIcon"/></svg>Cuộn điện cực</summary><p>Khi pin xả, ion Li⁺ đi từ cực âm qua chất điện phân đến cực dương. Electron đi theo mạch ngoài để cấp điện cho thiết bị. Màng ngăn giữ hai điện cực cách nhau.</p></details>

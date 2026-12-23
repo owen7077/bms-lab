@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#040b0f">
 <meta name="description" content="BMS Lab · Đề tài 90, Vật lý 3 tại HCMUTE. Tách lớp cell Li-ion và bo mạch BMS trong không gian 3D, xem chu kỳ nạp xả và đối chiếu kết quả của nhóm trên 12 cell P42A.">
-<title>BMS Lab — Hệ thống quản lý pin</title>
+<title>BMS Lab 4.1 — Hệ thống quản lý pin</title>
 <link rel="icon" href="media/mark.svg" type="image/svg+xml">
 <link rel="preload" as="font" type="font/woff" href="fonts/Manrope_700Bold.woff" crossorigin>
 <link rel="preload" as="image" href="media/cell.webp">
@@ -19,9 +19,10 @@
 <script defer src="data/lab.js"></script>
 <script defer src="lab.js"></script>
 <link rel="stylesheet" href="anatomy.css">
-<script defer src="hardware.js"></script>
-<script defer src="studio.js"></script>
-<script defer src="model.js"></script>
+<link rel="stylesheet" href="viewer41.css">
+<script defer src="hardware41.js"></script>
+<script defer src="studio41.js"></script>
+<script defer src="model41.js"></script>
 <script defer src="motion.js"></script>
 </head>
 <body>
@@ -125,9 +126,12 @@
     <div id="anatomy">
      <div class="hardware-head">
       <h2 id="insideTitle">Bên trong <em>cell pin.</em></h2>
+      <div class="model-picker">
       <div class="tabs" id="modelTypes" role="group" aria-label="Chọn mô hình 3D">
        <button aria-pressed="true"><svg class="ico"><use href="#battery"/></svg>Cell pin</button>
        <button aria-pressed="false"><svg class="ico"><use href="#chip"/></svg>Bo BMS</button>
+      </div>
+      <button id="modelDocs" aria-haspopup="dialog" aria-controls="evidence"><svg class="ico" aria-hidden="true"><use href="#book"/></svg>Nguồn 3D</button>
       </div>
      </div>
      <div class="model" id="model">
@@ -162,6 +166,7 @@
       <div id="partCopy" aria-live="polite" aria-atomic="true">
        <h3 id="partTitle"></h3>
        <p id="partText"></p>
+       <button id="partEvidence" aria-haspopup="dialog" aria-controls="evidence"><svg class="ico" aria-hidden="true"><use href="#book"/></svg><span></span></button>
       </div>
       <button id="inspect"><svg class="ico"><use href="#focusPart"/></svg><span>Xem riêng</span></button>
      </div>
@@ -170,7 +175,8 @@
      <div class="inner-copy">
       <p class="kicker"><i></i>Chẩn đoán trạng thái pin</p>
       <h2>Từ cell pin<br> đến <em>BMS.</em></h2>
-      <p class="note">Hai mô hình minh họa nguyên lý. Kích thước và khoảng cách giữa các bộ phận được điều chỉnh để dễ quan sát.</p>
+      <p class="note">Hai mô hình minh họa nguyên lý. Độ dày các lớp và khoảng cách giữa các bộ phận được điều chỉnh để dễ quan sát.</p>
+      <div class="versions"><span>BMS Lab · V4.1</span><a id="pastVersion" href="v4.html" target="_blank" rel="noopener">Mở bản V4.0 ↗</a></div>
      </div>
      <div id="layers" class="accordion">
       <details open><summary><svg class="ico"><use href="#layerIcon"/></svg>Cuộn điện cực</summary><p>Khi pin xả, ion Li⁺ đi từ cực âm qua chất điện phân đến cực dương. Electron đi theo mạch ngoài để cấp điện cho thiết bị. Màng ngăn giữ hai điện cực cách nhau.</p></details>
@@ -238,7 +244,20 @@
  </section>
 </main>
 <footer><div class="wrap"><a class="brand" href="#tong-quan"><img src="media/mark.svg" width="38" height="32" alt="">BMS<span>Lab</span></a><span>Công nghệ kỹ thuật năng lượng tái tạo · HCMUTE</span><button class="motion" id="motion"><svg class="ico"><use href="#equalizer"/></svg><span>Tắt chuyển động</span></button></div></footer>
-<dialog id="demo" aria-labelledby="demoTitle">
+<dialog id="evidence" aria-labelledby="evidenceHeading">
+  <div class="evidence-top"><span><svg class="ico" aria-hidden="true"><use href="#book"/></svg> Nguồn mô hình 3D</span><button class="circle" id="closeEvidence" aria-label="Đóng nguồn mô hình" autofocus><svg class="ico"><use href="#close"/></svg></button></div>
+  <div class="evidence-body">
+    <h2 id="evidenceHeading"></h2>
+    <div id="specLine"></div>
+    <p id="modelScope"></p>
+    <h3 id="forPart"></h3>
+    <div id="primaryRef"></div>
+    <h3>Đối chiếu thêm</h3>
+    <div id="moreRefs"></div>
+    <p class="access">Tài liệu nhóm trên Drive có thể yêu cầu quyền truy cập. Các liên kết mở trong thẻ mới.</p>
+  </div>
+ </dialog>
+ <dialog id="demo" aria-labelledby="demoTitle">
  <div class="top">
    <p class="kicker"><i></i>Chương 02 · BMS</p>
    <button class="circle" id="hideDemo" aria-label="Đóng minh họa"><svg class="ico"><use href="#close"/></svg></button>

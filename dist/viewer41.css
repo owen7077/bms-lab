@@ -1,0 +1,109 @@
+/* V4.1 extends the original skin. v4.html deliberately uses only the base CSS. */
+.model-picker,.versions,.evidence-top,.evidence-top span{display:flex;align-items:center}
+.model-picker{gap:16px}
+#anatomy #modelDocs{border-radius:40px;min-height:44px;white-space:nowrap;padding:0 16px;font-size:.88rem;background:#0f1d2c;box-shadow:inset 0 0 0 1px #bcdfff29;color:#deedf7}
+#anatomy #modelDocs .ico{color:var(--accent);width:17px;height:17px}
+#anatomy #modelDocs:hover{box-shadow:inset 0 0 0 1px rgba(var(--beam),.52);color:var(--accent)}
+#model #viewer canvas{filter:drop-shadow(0 13px 10px #0005)}
+#model .scope{opacity:.55}
+#model .pin small{color:#93adbe}
+#model .pin[aria-pressed=true] small{color:inherit}
+#model.zoomed .pin span{border-radius:7px;background:#07121be8;box-shadow:0 0 0 4px #07121be8}
+#anatomy #partEvidence{color:var(--accent);font-size:.79rem;line-height:1.4;gap:7px;min-height:36px;margin-top:3px;letter-spacing:.005em;text-align:left}
+#partEvidence .ico{width:15px;height:15px}
+#partEvidence:hover span,.versions a:hover{text-decoration:underline;text-underline-offset:4px}
+#partCopy{min-height:7.25em}
+#anatomy.wide{--stage-h:max(270px,calc(100dvh - 382px))}
+.versions{flex-wrap:wrap;gap:10px 18px;font-size:.84rem;margin-top:1em;color:var(--soft)}
+.versions span{font:normal .78rem var(--mono);color:#9cb5c6}
+.versions a{color:var(--mint);padding:10px 0}
+#evidence{
+ --tone:var(--mint);--rgb:94,249,216;
+ width:min(520px,100vw);color:var(--ink);background:radial-gradient(ellipse 110% 40% at 99% 4%,rgba(var(--rgb),.085),transparent),#07111f;
+ scrollbar-width:thin;scrollbar-color:#344f67 transparent;overflow-y:auto
+}
+#evidence.board{--tone:#a3d0ff;--rgb:120,170,252}
+#evidence[open]{display:block;animation:sheet .36s var(--smooth)}
+.evidence-top{position:sticky;top:0;z-index:1;justify-content:space-between;padding:18px 7%;border-bottom:1px solid #bce0ff1e;background:#081423f7}
+.evidence-top span{color:var(--tone);font-size:.79rem;letter-spacing:.085em;text-transform:uppercase;gap:10px;font-weight:700}
+#evidence .circle{height:40px;width:40px}
+.evidence-body{padding:30px 7% max(36px,env(safe-area-inset-bottom))}
+#evidenceHeading{font-size:clamp(1.72rem,6.5vw,2.32rem);letter-spacing:-.046em;line-height:1.18}
+#specLine{margin:.8em 0 1em;font-size:.87rem;color:var(--tone);font-weight:700}
+#modelScope{font-size:.94rem;line-height:1.63;color:#c6d5e1}
+#evidence h3{margin:28px 0 10px;font:700 1rem/1.5 var(--display);letter-spacing:-.018em}
+#evidence a{display:grid;gap:5px;padding:18px 0;border-top:1px solid #bce0ff20;font-size:.91rem;line-height:1.5}
+#evidence small{color:var(--tone);font-size:.76rem}
+#evidence a span{font-size:.86rem;line-height:1.55;color:#bacbd9}
+#evidence a strong{font-size:1rem;letter-spacing:-.016em}
+#evidence a:hover strong{color:var(--tone)}
+#evidence #primaryRef a{border-radius:16px;padding:18px;border:1px solid rgba(var(--rgb),.22);background:linear-gradient(125deg,rgba(var(--rgb),.093),#0a1424)}
+#evidence .access{color:#98adc1;font-size:.8rem;line-height:1.55;padding:18px 0 0;border-top:1px solid #bce0ff20}
+@media(min-width:1000px){
+ #model .pin.left{left:clamp(1%,calc(38% - 330px),14%)}
+ #model .pin.right{right:clamp(1%,calc(38% - 330px),14%)}
+ #model:not(.clean) #zoomTools{left:50%;bottom:5%;padding-left:min(42%,calc(var(--stage-h)*.91))}
+}
+@media(max-width:999px){
+ .model-picker{gap:9px}
+ #anatomy #modelDocs{font-size:.81rem;padding:0 12px;gap:6px}
+ #insideTitle{font-size:clamp(1.72rem,4vw,2.45rem)}
+ #modelTypes button{padding:6px 11px}
+ #partCopy{min-height:9.4em}
+}
+@media(min-width:651px) and (max-width:815px){
+ #anatomy .hardware-head{flex-wrap:wrap;justify-content:center;gap:12px 20px}
+ #anatomy .hardware-head #insideTitle{font-size:1.65rem}
+ #anatomy .model-picker{gap:6px}
+ #anatomy #modelTypes button,#anatomy #modelDocs{font-size:.78rem;padding-inline:8px;gap:5px}
+}
+@media(max-width:650px){
+ #anatomy{--stage-h:clamp(315px,42svh,440px)}
+ #anatomy.wide{--stage-h:max(290px,calc(100dvh - 425px))}
+ #anatomy .model-picker{justify-content:center;gap:9px}
+ #anatomy #modelTypes button{padding:7px 12px;font-size:.83rem;min-height:36px}
+ #anatomy #modelDocs{min-height:43px;padding-inline:11px;font-size:.8rem}
+ #model .pin{min-height:44px}
+ #anatomy .part-readout{grid-template-columns:auto 1fr auto;gap:13px 6px;padding-top:13px}
+ .part-readout #zoomTools{position:static;display:flex;transform:none;gap:5px;justify-self:center}
+ #anatomy .part-step button,.part-readout #zoomTools button{height:39px;width:39px}
+ #anatomy .part-step{gap:6px}
+ #anatomy .toolset button{height:41px;width:40px}
+ #anatomy #inspect{min-height:40px;gap:6px;font-size:.81rem;padding:0 11px}
+ #anatomy #partEvidence{min-height:42px;font-size:.8rem}
+ #partCopy{min-height:10.7em}
+ #separation::-webkit-slider-thumb{width:17px;height:17px;margin-top:-6.5px}
+ #model #viewer canvas{filter:none}
+ #model .pin.left{left:1%}
+ #model .pin.right{right:1%}
+ #model .pin small{display:none}
+ #model .pin{font-weight:400}
+ #model .pin[aria-pressed=true]{font-weight:700}
+ #model.zoomed .pin span{box-shadow:0 0 0 2px #07121be8}
+ .evidence-body{padding:22px 6% 40px}
+ .evidence-top{padding:12px 6%}
+}
+@media(max-width:414px){
+ #anatomy .part-step{gap:3px}
+ #partPosition{font-size:.73rem}
+ #anatomy #modelTypes button{padding-inline:9px}
+ #anatomy #inspect .ico{display:none}
+ #anatomy .part-step button,.part-readout #zoomTools button{height:38px;width:36px}
+ #anatomy #inspect{padding-inline:9px}
+}
+@media(max-width:369px){
+ #anatomy #modelTypes button .ico,#anatomy #explode .ico{display:none}
+ #anatomy .toolset button{width:34px}
+ #anatomy #explode{width:73px}
+ #anatomy #partPosition{display:none}
+ #anatomy .part-step button,.part-readout #zoomTools button{width:37px}
+}
+@media(max-height:550px) and (orientation:landscape){
+ #anatomy.wide{--stage-h:max(210px,calc(100dvh - 156px))}
+ #anatomy.wide .hardware-head{flex-direction:row;flex-wrap:nowrap}
+ #anatomy.wide #insideTitle{font-size:1.27rem}
+ #anatomy.wide .model-picker .ico{display:none}
+ #anatomy.wide .part-readout:has(#zoomTools){grid-template-columns:auto 1fr auto}
+}
+@media(prefers-reduced-motion:reduce){#evidence[open]{animation:none}}
+

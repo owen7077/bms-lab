@@ -117,7 +117,7 @@ const hardwareStudio = (() => {
     const point = new T.Vector3();
     let projected = new Float32Array(0);
     function resize(w,h,dpr) {
-      const k = Math.min(dpr,1.7,Math.sqrt(750000/(w*h)));
+      const k = Math.min(dpr,2,Math.sqrt(2450000/(w*h)));
       width = canvas.width = Math.max(1,Math.round(w*k));
       height = canvas.height = Math.max(1,Math.round(h*k));
       image = ctx.createImageData(width,height);
@@ -179,24 +179,24 @@ const hardwareStudio = (() => {
           else if(du<0)lo=Math.max(lo,(1.00001-u0-v0)/du);
           else if(u0+v0>1.00001)continue;
           for(let x=Math.ceil(lo);x<=hi;x++) {
-          const u=u0+ux*x,v=v0+vx*x,w=1-u-v;
-          const z=p[a+2]*u+p[b+2]*v+p[c+2]*w;
-          const px=y*width+x;
-          if(z<depth[px])continue;
-          depth[px]=z;
-          const nx=p[a+3]*u+p[b+3]*v+p[c+3]*w;
-          const ny=p[a+4]*u+p[b+4]*v+p[c+4]*w;
-          const col=Math.round((nx+1)*.5*(tile-1));
-          const row=Math.round((ny+1)*.5*(tile-1));
-          const m=(tileStart+row*size+col)*4;
-          const tx=Math.floor(p[a+5]*u+p[b+5]*v+p[c+5]*w);
-          const ty=Math.floor(p[a+6]*u+p[b+6]*v+p[c+6]*w);
-          const tex=(ty*resolution+tx)*4;
-          const halo=active*(.13+.58*(nx*nx+ny*ny)**2);
-          for(let j=0;j<3;j++) {
-            dst[px*4+j]=light[m+j]*gain*(tex?atlas[tex+j]/255:1)+255*halo*tint[j]+active*16;
-          }
-          dst[px*4+3]=255;
+            const u=u0+ux*x,v=v0+vx*x,w=1-u-v;
+            const z=p[a+2]*u+p[b+2]*v+p[c+2]*w;
+            const px=y*width+x;
+            if(z<depth[px])continue;
+            depth[px]=z;
+            const nx=p[a+3]*u+p[b+3]*v+p[c+3]*w;
+            const ny=p[a+4]*u+p[b+4]*v+p[c+4]*w;
+            const col=Math.round((nx+1)*.5*(tile-1));
+            const row=Math.round((ny+1)*.5*(tile-1));
+            const m=(tileStart+row*size+col)*4;
+            const tx=clamp(Math.floor(p[a+5]*u+p[b+5]*v+p[c+5]*w),0,resolution-1);
+            const ty=clamp(Math.floor(p[a+6]*u+p[b+6]*v+p[c+6]*w),0,resolution-1);
+            const tex=(ty*resolution+tx)*4;
+            const halo=active*(.13+.58*(nx*nx+ny*ny)**2);
+            for(let j=0;j<3;j++) {
+              dst[px*4+j]=light[m+j]*gain*(tex?atlas[tex+j]/255:1)+255*halo*tint[j]+active*16;
+            }
+            dst[px*4+3]=255;
           }
         }
       }

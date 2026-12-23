@@ -29,13 +29,13 @@
 
   function standardView() {
     if (isSolo()) {
-      if (board) return {pitch:selected===8?.38:.72,yaw:.48,roll:-.09};
+      if (board) return {pitch:selected===8 ? .38:.72,yaw:.48,roll:-.09};
       if (selected<3) return {pitch:.76,yaw:.12,roll:-.37};
       if (selected===3) return {pitch:.4,yaw:.38,roll:-.19};
       return {pitch:.32,yaw:-.21,roll:-.41};
     }
     const mobile=compact.matches;
-    return board ? {pitch:mobile?.87:.78,yaw:mobile?.28:.44,roll:mobile?-.04:-.085} :
+    return board ? {pitch:mobile ? .87:.78,yaw:mobile ? .28:.44,roll:mobile?-.04:-.085} :
       {pitch:.32,yaw:-.065,roll:mobile?-.17:-.62};
   }
   function home(immediate=false) {
@@ -45,6 +45,11 @@
     if(immediate || !moving) angle={...goal};
     zoomTarget=1;
     if(immediate || !moving) state.zoom=1;
+    if(moving && immediate && isSolo()) {
+      angle.yaw-=.23;
+      angle.pitch-=.06;
+      state.zoom=.81;
+    }
     phase=0;
     schedule();
   }
@@ -153,7 +158,7 @@
         pen.fillStyle=color;
         pen.beginPath();pen.arc(x,y,r*2.8,0,Math.PI*2);pen.fill();
       }
-      pen.globalAlpha=fade*(primary?1:hover>=0?.54:.86);
+      pen.globalAlpha=fade*(primary?1:hover>=0 ? .54:.86);
       pen.fillStyle=primary?color:'#d6f5fd';
       pen.strokeStyle='#122334';pen.lineWidth=1.15;
       pen.beginPath();pen.arc(x,y,r,0,Math.PI*2);pen.fill();pen.stroke();
@@ -230,7 +235,7 @@
   }
   function setOrbit(value) {
     if(orbit && !(value&&moving) && angle){
-      const yaw=Math.sin(phase)*(isSolo()?.4:board?.12:.18);
+      const yaw=Math.sin(phase)*(isSolo() ? .4:board ? .12:.18);
       const pitch=.037*Math.sin(phase*1.36);
       angle.yaw+=yaw;goal.yaw+=yaw;
       angle.pitch+=pitch;goal.pitch+=pitch;
@@ -353,11 +358,17 @@
   // Expand in place to retain the WebGL context, focus and original page position.
   const background=$$('body > .skip,header,footer,main > section:not(#cau-tao),.diagnosis');
   const oldInert=new Set();
+  let returnOffset=0;
   function toggleWide() {
-    const space=app.offsetHeight+$('.diagnosis').offsetHeight;
-    const wide=app.classList.toggle('wide');
-    app.parentElement.style.minHeight=wide?space+'px':'';
+    const wide=!app.classList.contains('wide');
+    const wrapper=app.parentElement;
     if(wide) {
+      returnOffset=wrapper.getBoundingClientRect().top;
+      // Hold a real space for the stage so layout and focus changes cannot
+      // scroll the background during full-screen inspection.
+      wrapper.style.paddingTop=app.offsetHeight+'px';
+      app.classList.add('wide');
+      app.scrollTop=0;
       for(const el of background){
         if(el.inert)oldInert.add(el);
         el.inert=true;
@@ -366,6 +377,8 @@
       app.setAttribute('aria-modal','true');
       app.setAttribute('aria-labelledby','insideTitle');
     }else{
+      app.classList.remove('wide');
+      wrapper.style.paddingTop='';
       for(const el of background)if(!oldInert.has(el))el.inert=false;
       oldInert.clear();
       for(const attr of ['role','aria-modal','aria-labelledby'])app.removeAttribute(attr);
@@ -374,6 +387,15 @@
     describe(theater,wide?'Thu nhỏ khung nhìn':'Mở rộng khung nhìn');
     theater.focus({preventScroll:true});
     resize();
+    if(!wide) {
+      const restore=()=>{
+        if(app.classList.contains('wide'))return;
+        const delta=wrapper.getBoundingClientRect().top-returnOffset;
+        if(Math.abs(delta)>1)window.scrollBy({top:delta,behavior:'instant'});
+      };
+      restore();
+      requestAnimationFrame(restore);
+    }
   }
   theater.onclick=toggleWide;
   document.addEventListener('keydown',e=>{
@@ -505,19 +527,26 @@
     if(orbit&&!pointers.size)phase+=dt*.00044;
 
     state.pitch=angle.pitch+.037*Math.sin(phase*1.36);
-    state.yaw=angle.yaw+Math.sin(phase)*(isSolo()?.4:board?.12:.18);
+    state.yaw=angle.yaw+Math.sin(phase)*(isSolo() ? .4:board ? .12:.18);
     state.roll=angle.roll;
     state.zoom=approach(state.zoom,zoomTarget);
+    const slow=engine.interval>30;
     const active=hover<0?selected:hover;
     for(const p of subject.parts) {
-      const value=isSolo()?0:p.id===active?(hover>=0?.94:focused?.7:.19):
+      const value=isSolo()?0:p.id===active?(hover>=0 ? .94:focused ? .7:.19):
         (hover>=0?-.75:focused?-.48:0);
-      p.emphasis=approach(p.emphasis||0,value);
+      p.emphasis=slow?value:approach(p.emphasis||0,value);
     }
     const changing=!!transition||!settled||pointers.size>0;
-    const slow=engine.interval>30;
-    // Use an interactive resolution on devices without WebGL, then refine.
-    const ratio=slow && changing ? Math.min(renderDpr,Math.sqrt(220000/(state.width*state.height))) : renderDpr;
+    // Once motion settles, supersample even a standard-resolution screen.
+    // This keeps the thin IC pins, lettering and foil edges legible.
+    const pixels=state.width*state.height;
+    let ratio=renderDpr;
+    if(slow) {
+      if(changing)ratio=Math.min(renderDpr,Math.sqrt(295000/pixels));
+      else if(orbit)ratio=Math.min(renderDpr,Math.sqrt(730000/pixels));
+      else ratio=2;
+    }
     if(renderWidth!==state.width || renderHeight!==state.height || state.scale!==ratio) {
       renderWidth=state.width;renderHeight=state.height;state.scale=ratio;
       engine.resize(state.width,state.height,ratio);

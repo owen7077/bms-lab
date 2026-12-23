@@ -45,7 +45,13 @@ document.documentElement.classList.toggle('still',!moving);
  function updateStory(){
    const [heading,body,symbol,action]=stories[selected];
    title.innerHTML=heading;subtitle.textContent=body;
-   $('#explore').hidden=!!selected;openDemo.hidden=!selected;
+   const board = selected === 1;
+   $('#explore').hidden = selected === 2;
+   $('#explore').href = board ? '#bo-bms' : '#cau-tao';
+   $('#startSim').hidden = board;
+   openDemo.hidden = !selected;
+   openDemo.classList.toggle('primary', !board);
+   openDemo.classList.toggle('glass', board);
    if(selected)openDemo.innerHTML=icon(symbol)+action;
 
  }

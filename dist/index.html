@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#040b0f">
-<meta name="description" content="BMS Lab · Đề tài 90, Vật lý 3 tại HCMUTE. Xoay mô hình pin Li-ion, xem chu kỳ nạp xả và đối chiếu kết quả của nhóm trên 12 cell P42A.">
+<meta name="description" content="BMS Lab · Đề tài 90, Vật lý 3 tại HCMUTE. Tách lớp cell Li-ion và bo mạch BMS trong không gian 3D, xem chu kỳ nạp xả và đối chiếu kết quả của nhóm trên 12 cell P42A.">
 <title>BMS Lab — Hệ thống quản lý pin</title>
 <link rel="icon" href="media/mark.svg" type="image/svg+xml">
 <link rel="preload" as="font" type="font/woff" href="fonts/Manrope_700Bold.woff" crossorigin>
@@ -18,6 +18,9 @@
 <script defer src="waves.js"></script>
 <script defer src="data/lab.js"></script>
 <script defer src="lab.js"></script>
+<link rel="stylesheet" href="anatomy.css">
+<script defer src="hardware.js"></script>
+<script defer src="studio.js"></script>
 <script defer src="model.js"></script>
 <script defer src="motion.js"></script>
 </head>
@@ -45,6 +48,11 @@
 <symbol id="move" viewBox="0 0 24 24"><path d="M20 7.8q5 3.7-.2 6.8c-4.2 2.5-12.7 2.6-16.6-.2q-4.3-3.4 1-6.6M12 2l4 2.4v4.8L12 11.5 8 9.2V4.4Zm-2.5 11.4 3 3-3 3"/></symbol>
 <symbol id="equalizer" viewBox="0 0 24 24"><path d="M2 10v4m5-9v14m5-11v8m5-13v18m5-12v6"/></symbol>
 <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="expandView" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+<symbol id="collapseView" viewBox="0 0 24 24"><path d="M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5"/></symbol>
+<symbol id="tagsIcon" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.5M4 12h.5M4 18h.5" stroke-width="2"/></symbol>
+<symbol id="focusPart" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5M7.5 10.5h6M10.5 7.5v6"/></symbol>
+<symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
 </svg>
 <a class="skip" href="#cau-tao">Đến mô hình pin</a>
 <header id="header">
@@ -112,23 +120,65 @@
   </div>
  </section>
  <section id="cau-tao" class="cutaway page" aria-labelledby="insideTitle">
-   <div class="wrap split">
-    <div class="model" id="model">
-     <div class="grid-dots"></div>
-     <div class="scope" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-     <div id="viewer" tabindex="0" role="group" aria-label="Mô hình minh họa. Kéo hoặc dùng các phím mũi tên để xoay, phím Home để đặt lại."><img src="media/cell.webp" alt="Minh họa cell pin hình trụ" class="poster" loading="lazy"></div>
-     <div class="model-bar"><span id="modelHint"><svg class="ico"><use href="#move"/></svg>Kéo để xoay</span><button id="explode" class="assembly" aria-label="Ghép lại mô hình"><svg class="ico"><use href="#layerIcon"/></svg><span>Ghép lại</span></button><button class="circle" id="spin" aria-label="Dừng xoay"><svg class="ico"><use href="#pause"/></svg></button><button class="circle" id="resetModel" aria-label="Đặt lại góc nhìn"><svg class="ico"><use href="#restart"/></svg></button></div>
+   <span id="bo-bms" aria-hidden="true"></span>
+   <div class="wrap">
+    <div id="anatomy">
+     <div class="hardware-head">
+      <h2 id="insideTitle">Bên trong <em>cell pin.</em></h2>
+      <div class="tabs" id="modelTypes" role="group" aria-label="Chọn mô hình 3D">
+       <button aria-pressed="true"><svg class="ico"><use href="#battery"/></svg>Cell pin</button>
+       <button aria-pressed="false"><svg class="ico"><use href="#chip"/></svg>Bo BMS</button>
+      </div>
+     </div>
+     <div class="model" id="model">
+      <div class="grid-dots"></div>
+      <div class="scope" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div id="viewer" tabindex="0" role="group" aria-label="Mô hình 3D. Kéo hoặc dùng phím mũi tên để xoay. Dùng phím cộng và trừ để thu phóng. Home đặt lại góc nhìn."><img src="media/cell.webp" alt="Cell pin hình trụ" class="poster" loading="lazy"></div>
+      <canvas id="leaders3d" aria-hidden="true"></canvas>
+      <div id="partNames" role="group" aria-label="Chọn bộ phận"></div>
+      <div id="zoomTools">
+       <button id="zoomIn" aria-label="Phóng to"><svg class="ico"><use href="#plus"/></svg></button>
+       <button id="zoomOut" aria-label="Thu nhỏ"><svg class="ico"><use href="#minus"/></svg></button>
+      </div>
+     </div>
+     <div class="assembly-tools" role="group" aria-label="Điều khiển mô hình">
+      <span id="modelHint"><svg class="ico"><use href="#move"/></svg>Kéo để xoay</span>
+      <button id="explode"><svg class="ico"><use href="#layerIcon"/></svg><span>Ghép lại</span></button>
+      <input id="separation" type="range" min="0" max="100" value="100" aria-label="Độ tách lớp">
+      <output id="degree" for="separation">100%</output>
+      <div class="toolset">
+       <button id="labelsToggle" aria-pressed="true" aria-label="Nhãn bộ phận"><svg class="ico"><use href="#tagsIcon"/></svg></button>
+       <button id="spin" aria-label="Dừng xoay"><svg class="ico"><use href="#pause"/></svg></button>
+       <button id="resetModel" aria-label="Đặt lại góc nhìn"><svg class="ico"><use href="#restart"/></svg></button>
+       <button id="theater" aria-label="Mở rộng khung nhìn"><svg class="ico"><use href="#expandView"/></svg></button>
+      </div>
+     </div>
+     <div class="part-readout">
+      <div class="part-step">
+       <button id="backPart" aria-label="Bộ phận trước"><svg class="ico"><use href="#prev"/></svg></button>
+       <span id="partPosition"></span>
+       <button id="nextPart" aria-label="Bộ phận sau"><svg class="ico"><use href="#next"/></svg></button>
+      </div>
+      <div id="partCopy" aria-live="polite" aria-atomic="true">
+       <h3 id="partTitle"></h3>
+       <p id="partText"></p>
+      </div>
+      <button id="inspect"><svg class="ico"><use href="#focusPart"/></svg><span>Xem riêng</span></button>
+     </div>
     </div>
-    <div class="inner-copy">
-     <p class="kicker"><i></i>Cấu tạo và chẩn đoán</p>
-     <h2 id="insideTitle">Bên trong <br>một <em>cell pin.</em></h2>
+    <div class="diagnosis">
+     <div class="inner-copy">
+      <p class="kicker"><i></i>Chẩn đoán trạng thái pin</p>
+      <h2>Từ cell pin<br> đến <em>BMS.</em></h2>
+      <p class="note">Hai mô hình minh họa nguyên lý. Kích thước và khoảng cách giữa các bộ phận được điều chỉnh để dễ quan sát.</p>
+     </div>
      <div id="layers" class="accordion">
       <details open><summary><svg class="ico"><use href="#layerIcon"/></svg>Cuộn điện cực</summary><p>Khi pin xả, ion Li⁺ đi từ cực âm qua chất điện phân đến cực dương. Electron đi theo mạch ngoài để cấp điện cho thiết bị. Màng ngăn giữ hai điện cực cách nhau.</p></details>
       <details><summary><svg class="ico"><use href="#battery"/></svg>Mức sạc · SoC</summary><p>BMS cộng dồn lượng điện đi vào và ra khỏi cell. Khi pin nghỉ đủ lâu, điện áp hở mạch giúp kiểm tra lại ước lượng mức sạc. Sai lệch nhỏ của cảm biến dòng có thể tích lũy theo thời gian.</p></details>
       <details><summary><svg class="ico"><use href="#activity"/></svg>Sức khỏe pin · SoH và EIS</summary><p>Cell đã lão hóa vẫn có thể báo đầy, dù lượng điện tích trữ được đã giảm. Phổ tổng trở điện hóa (EIS) cho thấy đáp ứng của cell ở nhiều tần số. Để so sánh, cần giữ mức sạc và nhiệt độ tương đương.</p></details>
       <details><summary><svg class="ico"><use href="#temp"/></svg>Giám sát nhiệt</summary><p>Khi các phản ứng tỏa nhiệt tự tăng tốc và nhiệt sinh ra vượt khả năng tản nhiệt, cell có thể rơi vào trạng thái thoát nhiệt. BMS theo dõi nhiệt độ, dòng và điện áp để phát hiện bất thường và hạn chế tải.</p></details>
      </div>
-     <p class="note">Mô hình minh họa nguyên lý, đã giản lược cấu trúc và tỉ lệ.</p>
+
     </div>
    </div>
  </section>

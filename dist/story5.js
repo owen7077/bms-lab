@@ -350,9 +350,11 @@ const filmStudio=(()=>{
     rail.classList.toggle('tracking',moving);
     $('#filmHint span').textContent=moving?'Cuộn hoặc chọn cảnh':'Chọn cảnh';
     const delta=rail.offsetHeight-rect.height;
-    if(wasLong!==moving&&rect.top<0){
-      const dest=-rect.top>=span&&wasLong||rect.bottom<=0 ? scrollY+delta :
-        start+(moving?position*(rail.offsetHeight-film.offsetHeight):0);
+    // A paged scene normally sits at exactly zero. Allow sub-pixel rounding
+    // so enabling scroll mode returns to the chosen scene on any pixel ratio.
+    if(wasLong!==moving && rect.top<=1){
+      const past=wasLong ? -rect.top>span+1 : rect.bottom<=0;
+      const dest=past ? scrollY+delta : start+(moving?position*(rail.offsetHeight-film.offsetHeight):0);
       window.scrollTo({top:dest,behavior:'instant'});
     }
     prior=-1;wake();

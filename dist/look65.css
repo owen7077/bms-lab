@@ -1,0 +1,24 @@
+.hero:not([data-scene]),.hero[data-scene="0"]{--accent:linear-gradient(98deg,#c1fff0,#5af3d6 38%,#62bffd 75%,#99fada)}
+.hero:has(#cell.selected) .field{opacity:.5}
+.hero:has(#cell.selected) .aurora{opacity:.68}
+.exhibit:has(#cell.selected),#product:not(.other),#product:not(.other) .stage,#cell{mix-blend-mode:normal}
+#product:not(.other) #flux,.other :is(#shell65,#scan65,#light65,.dial65){display:none}
+#shell65,#light65,.dial65{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#shell65{z-index:2;clip-path:inset(100% 0 0 0)}
+#light65{z-index:3;opacity:0}
+#light65:before{content:"";display:block;margin:auto;width:76%;height:2px;background:linear-gradient(90deg,transparent,#7affe8,#fff,#7affe8,transparent);box-shadow:0 0 22px #47ffd8,0 0 6px #6fffee}
+.dial65{background:radial-gradient(circle,#25baba30 8%,#04898916 43%,transparent 67%)}
+.dial65:before,.dial65:after{content:"";position:absolute;inset:10%;border:1px solid #93f5ef29;border-radius:50%;box-shadow:0 0 0 40px #409fff04}
+.dial65:after{inset:7%;background:repeating-conic-gradient(#8cfde366 0 .23deg,transparent .23deg 3deg);mask:radial-gradient(closest-side,transparent 98%,black 98%);border:0}
+.hero #scan65,#anatomy :is(#flow65,#back65),#signal65{border-radius:50px;background:#0b202bde;border:1px solid #95f7e138;color:#a5f5e6;font-size:.84rem;font-weight:600;white-space:nowrap;padding:0 15px;height:38px;transition:background .25s,color .25s}
+.hero #scan65{position:absolute;bottom:12%;right:3%;display:flex;align-items:center;gap:8px;z-index:6}
+.hero #scan65 .ico{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.5}
+.hero .other #scan65{display:none}
+.hero #scan65:hover,#anatomy :is(#back65,#flow65):hover,#anatomy #flow65[aria-pressed=true]{background:#b9ffee;color:#06232c}
+#anatomy:has(#back65:not([hidden])) #flow65,#anatomy:has(#inspect[hidden]) #flow65,#anatomy .assembly-tools #modelHint{display:none}
+#model.macro65 .pin[aria-pressed=false]:not(:hover){opacity:.54}
+#model.macro65 .pin[aria-pressed=true]{box-shadow:0 0 24px #31cbae30}
+#signal65{position:absolute;top:3%;left:50%;transform:translateX(-50%);z-index:3;line-height:36px;pointer-events:none;font-size:.77rem}
+@media(max-width:760px){.hero #scan65{font-size:.71rem;height:31px;padding:0 9px}#anatomy :is(#flow65,#back65){font-size:.72rem;padding:0 8px}#signal65{top:45%}.assembly-tools{flex-wrap:wrap;justify-content:center}}
+#anatomy :is(#flow65,#back65,#signal65)[hidden]{display:none!important}
+#anatomy .assembly-tools button,#scan65{cursor:pointer}

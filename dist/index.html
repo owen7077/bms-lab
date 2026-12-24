@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#040b0f">
 <meta name="description" content="BMS Lab · Đề tài 90, Vật lý 3 tại HCMUTE. Tách lớp cell Li-ion và bo mạch BMS trong không gian 3D, xem chu kỳ nạp xả và đối chiếu kết quả của nhóm trên 12 cell P42A.">
-<title>BMS Lab 6.5 — Cell Li-ion, bộ pin 3D và BMS</title>
+<title>BMS Lab 7.0 — Cell Li-ion, bộ pin 3D và BMS</title>
 <link rel="icon" href="media/mark.svg" type="image/svg+xml">
 <link rel="preload" as="font" type="font/woff" href="fonts/Manrope_700Bold.woff" crossorigin>
 <link rel="preload" as="image" href="section-65.webp">
@@ -30,6 +30,8 @@
 <script defer src="model65.js"></script>
 <link rel="stylesheet" href="look65.css">
 <script defer src="motion65.js"></script>
+<link rel="stylesheet" href="show7.css">
+<script defer src="show7.js"></script>
 </head>
 <body>
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -97,6 +99,10 @@
      <button id="seeDemo" class="btn primary" aria-haspopup="dialog" aria-controls="demo" hidden></button>
      <a class="btn glass" href="#mo-phong" id="startSim"><svg class="ico video-ico"><use href="#play"/></svg>Xem mô phỏng</a>
     </div>
+    <button id="open7" aria-haspopup="dialog" aria-controls="show7">
+     <svg width="23" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="3"/><path d="m10 7 5 3-5 3zM12 17v4m-4 0h8"/></svg>
+     Trình chiếu <span>60 GIÂY</span><i aria-hidden="true">↗</i>
+    </button>
    </div>
    <div class="exhibit" role="region" aria-label="Minh họa hệ thống pin" aria-roledescription="Bộ ảnh">
     <div class="product" id="product">
@@ -238,7 +244,7 @@
       <p class="kicker"><i></i>Chẩn đoán trạng thái pin</p>
       <h2>Từ cell pin<br> đến <em>BMS.</em></h2>
       <p class="note">Ba mô hình minh họa nguyên lý. X-Ray là hiệu ứng đồ họa. Liên kết điện được giản lược, không dùng để đấu nối. Độ dày các lớp và khoảng cách giữa các bộ phận được điều chỉnh để dễ quan sát.</p>
-      <div class="versions"><span>BMS Lab · V6.5</span><a href="v6.html" target="_blank" rel="noopener">Mở bản V6.0 ↗</a><a href="v55.html" target="_blank" rel="noopener">Mở bản V5.5 ↗</a><a id="past5" href="v5.html" target="_blank" rel="noopener">Mở bản V5.0 ↗</a><a id="past41" href="v41.html" target="_blank" rel="noopener">Mở bản V4.1 ↗</a><a id="pastVersion" href="v4.html" target="_blank" rel="noopener">Mở bản V4.0 ↗</a></div>
+      <div class="versions"><span>BMS Lab · V7.0</span><a href="v65.html" target="_blank" rel="noopener">Mở bản V6.5 ↗</a><a href="v6.html" target="_blank" rel="noopener">Mở bản V6.0 ↗</a><a href="v55.html" target="_blank" rel="noopener">Mở bản V5.5 ↗</a><a id="past5" href="v5.html" target="_blank" rel="noopener">Mở bản V5.0 ↗</a><a id="past41" href="v41.html" target="_blank" rel="noopener">Mở bản V4.1 ↗</a><a id="pastVersion" href="v4.html" target="_blank" rel="noopener">Mở bản V4.0 ↗</a></div>
      </div>
      <div id="layers" class="accordion">
       <details open><summary><svg class="ico"><use href="#layerIcon"/></svg>Cuộn điện cực</summary><p>Khi pin xả, ion Li⁺ đi từ cực âm qua chất điện phân đến cực dương. Electron đi theo mạch ngoài để cấp điện cho thiết bị. Màng ngăn giữ hai điện cực cách nhau.</p></details>
@@ -344,6 +350,36 @@
  <label class="search"><svg class="ico"><use href="#search"/></svg><input id="searchBox" type="search" aria-label="Tìm tài liệu" placeholder="Tên, chủ đề hoặc mã tài liệu" autocomplete="off"></label>
  <div class="filters" id="filters" role="group" aria-label="Lọc tài liệu"></div><div class="result-count"><span id="refCount" role="status"></span><span>Tệp Drive cần quyền truy cập</span></div></div>
  <div class="results" id="references"></div>
+</dialog>
+<dialog id="show7" aria-label="BMS Lab · Trình chiếu 60 giây">
+ <div class="top7"><div class="brand"><img src="media/mark.svg" width="42" height="34" alt="">BMS<span>Lab</span></div>
+  <div class="id7">HCMUTE <span>/</span> ĐỀ TÀI 90</div>
+  <button class="circle" id="full7" aria-label="Toàn màn hình"><svg class="ico"><use href="#expandView"/></svg></button>
+  <button class="circle" id="close7" aria-label="Đóng trình chiếu" title="Đóng (Esc)"><svg class="ico"><use href="#close"/></svg></button>
+ </div>
+ <div id="stage7">
+  <div id="copy7">
+   <div id="type7"></div>
+   <h2 id="heading7" aria-live="polite"></h2>
+   <p id="desc7"></p>
+   <div id="facts7"></div>
+   <a id="more7" href="#cau-tao"></a>
+  </div>
+  <div id="visual7">
+   <div id="rig7"><div class="rings7"></div><div id="mesh7"></div><svg id="pins7" aria-hidden="true"></svg><div id="loading7" role="status">Đang mở mô hình 3D…</div></div>
+   <div id="chart7" hidden></div>
+  </div>
+ </div>
+ <div id="foot7">
+  <div id="chapters7" role="group" aria-label="Chọn chương trình chiếu"></div>
+  <div id="bar7">
+   <button id="prev7" aria-label="Chương trước" title="Chương trước (←)"><svg class="ico"><use href="#prev"/></svg></button>
+   <button id="play7" aria-label="Tạm dừng" autofocus><svg class="ico"><use href="#pause"/></svg></button>
+   <button id="next7" aria-label="Chương sau" title="Chương sau (→)"><svg class="ico"><use href="#next"/></svg></button>
+   <output id="now7" aria-live="off">00:00</output><input type="range" min="0" max="600" value="0" step="1" id="seek7" aria-label="Thời điểm trình chiếu"><span>01:00</span>
+   <div id="keys7"><kbd>←</kbd><kbd>→</kbd> Đổi chương <kbd>Space</kbd> Phát / Dừng</div>
+  </div>
+ </div>
 </dialog>
 </body>
 </html>

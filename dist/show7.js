@@ -219,25 +219,39 @@
     if(action!==undefined){e.preventDefault();jump(action)}
   });
   let ownFull=false;
+  const notice=document.createElement('span');
+  notice.id='notice7';notice.setAttribute('role','status');notice.hidden=true;full.before(notice);
+  function compact(on){
+    dlg.classList.toggle('compact7',on);
+    notice.hidden=!on;
+    notice.textContent=on?'Đã thu gọn thanh điều khiển. Nhấn F11 để thử toàn màn hình.':'';
+    fullIcon();
+  }
   function fullIcon(){
     ownFull=ownFull&&!!document.fullscreenElement;
     const active=!!document.fullscreenElement;
+    if(dlg.classList.contains('compact7')){
+      full.setAttribute('aria-label',full.title='Hiện thanh điều khiển đầy đủ');
+      setIcon(full,'collapseView');return;
+    }
     full.setAttribute('aria-label',full.title=active?'Thoát toàn màn hình':'Toàn màn hình');
     setIcon(full,active?'collapseView':'expandView');
   }
-  full.hidden=!document.fullscreenEnabled;
+  if(!document.fullscreenEnabled)full.title='Thu gọn thanh điều khiển';
   full.onclick=async()=>{
+    if(dlg.classList.contains('compact7'))return compact(false);
+    if(!document.fullscreenEnabled)return compact(true);
     try{
       if(document.fullscreenElement)await document.exitFullscreen();
       else{await document.documentElement.requestFullscreen();ownFull=true}
-    }catch{full.title='Trình duyệt đã chặn toàn màn hình'}
+    }catch{if(dlg.open)compact(true)}
   };
   document.addEventListener('fullscreenchange',fullIcon);
   const linkMode=()=>new URLSearchParams(location.search).get('show')==='1';
   function launch(){
     if(dlg.open||document.querySelector('dialog[open]'))return;
     document.body.classList.add('modal-open');dlg.showModal();dlg.scrollTop=0;
-    ms=0;index=-1;dirty=true;scrubbing=false;fullIcon();
+    ms=0;index=-1;dirty=true;scrubbing=false;compact(false);
     if(moving)start();else jump(0);
   }
   $('#open7').onclick=launch;

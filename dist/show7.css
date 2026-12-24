@@ -68,3 +68,13 @@
 #keys7 kbd:last-child{margin-left:12px}
 @media(max-width:1080px){#keys7{display:none}#show7{--rim:4vw}#heading7{font-size:4.9vw}}
 @media(max-width:760px){#open7{margin-top:10px;font-size:.8rem}#stage7{display:flex;flex-direction:column;min-height:530px}#visual7{width:100%;flex:1;min-height:242px}#copy7{width:100%;padding-bottom:0}#show7 .id7,#chapters7 b{display:none}#show7 .brand{margin-right:auto}#heading7{font-size:7.6vw;margin:9px 0}#heading7 span{display:inline;margin-left:.2em}#desc7{max-width:none;font-size:14px}#facts7{margin:10px 0}#facts7 b{font-size:18px}#chapters7 button{font-size:11px;white-space:normal;justify-content:center}#bar7{gap:5px}#chart7{padding-left:0}#show7 .circle{width:37px;height:37px}#chart7 svg{max-height:26vh}#pins7 text{font-size:11px}}
+/* Projector layout if the host disallows native fullscreen. */
+#show7.compact7[open]{padding:12px 3vw 10px}
+#show7.compact7 #chapters7,#show7.compact7 #keys7,#show7.compact7 .id7{display:none}
+#show7.compact7 .brand{margin-right:auto}
+#show7.compact7 #bar7{margin:0 auto;width:min(960px,90vw)}
+#show7.compact7 #play7,#show7.compact7 .circle{width:37px;height:37px}
+#show7.compact7 #full7{color:var(--ice);background:rgba(var(--amb),.09)}
+#show7.compact7 #chart7 svg{max-height:64vh}
+#notice7{font-size:clamp(12px,1.05vw,17px);color:#b3cddc}
+@media(max-width:760px){#show7.compact7 #chart7 svg{max-height:25vh}#notice7{max-width:44vw;line-height:1.2}}

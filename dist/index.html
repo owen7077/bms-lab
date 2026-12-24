@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#040b0f">
 <meta name="description" content="BMS Lab · Đề tài 90, Vật lý 3 tại HCMUTE. Tách lớp cell Li-ion và bo mạch BMS trong không gian 3D, xem chu kỳ nạp xả và đối chiếu kết quả của nhóm trên 12 cell P42A.">
-<title>BMS Lab 6.0 — Cell Li-ion, bộ pin 3D và BMS</title>
+<title>BMS Lab 6.5 — Cell Li-ion, bộ pin 3D và BMS</title>
 <link rel="icon" href="media/mark.svg" type="image/svg+xml">
 <link rel="preload" as="font" type="font/woff" href="fonts/Manrope_700Bold.woff" crossorigin>
-<link rel="preload" as="image" href="media/cell.webp">
+<link rel="preload" as="image" href="section-65.webp">
 <link rel="stylesheet" href="main.css">
 <link rel="stylesheet" href="lab.css">
 <link rel="stylesheet" href="motion.css">
@@ -22,13 +22,14 @@
 <link rel="stylesheet" href="viewer41.css">
 <link rel="stylesheet" href="story5.css">
 <link rel="stylesheet" href="viewer55.css">
-<script defer src="hardware55.js"></script>
-<script defer src="studio6.js"></script>
+<script defer src="hardware65.js"></script>
+<script defer src="studio65.js"></script>
 <link rel="stylesheet" href="film6.css">
 <script defer src="decode6.js"></script>
 <script defer src="story60.js"></script>
-<script defer src="model55.js"></script>
-<script defer src="motion.js"></script>
+<script defer src="model65.js"></script>
+<link rel="stylesheet" href="look65.css">
+<script defer src="motion65.js"></script>
 </head>
 <body>
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -99,12 +100,15 @@
    </div>
    <div class="exhibit" role="region" aria-label="Minh họa hệ thống pin" aria-roledescription="Bộ ảnh">
     <div class="product" id="product">
-     <div class="stage">
-     <img id="cell" alt="Minh họa cell lithium-ion P42A với lõi phát sáng" class="render selected" fetchpriority="high" width="1254" height="1254" src="media/cell.webp">
+     <div class="dial65" aria-hidden="true"></div><div class="stage">
+     <img id="cell" alt="Mặt cắt minh họa cell Li-ion 21700" class="render selected" fetchpriority="high" width="1254" height="1254" src="section-65.webp">
      <img alt="Minh họa bo mạch quản lý pin" class="render" aria-hidden="true" width="1254" height="1254" src="media/board.webp" fetchpriority="low">
      <img alt="Minh họa mô-đun gồm nhiều cell hình trụ" class="render" aria-hidden="true" width="1254" height="1254" src="media/module.webp" fetchpriority="low">
+     <img id="shell65" src="shell-65.webp" alt="" fetchpriority="high">
+     <div id="light65"></div>
      </div>
      <canvas id="flux" aria-hidden="true"></canvas>
+     <button id="scan65" aria-pressed="true"><svg class="ico" viewBox="0 0 24 24"><path d="M3 8V4H8M16 4H21V8M3 16V20H8M16 20H21V16M2 12H22"/></svg><span>Xem vỏ pin</span></button>
      <div class="callout first"><span class="reading"><svg class="ico"><use href="#battery"/></svg><b>4,2 Ah</b></span><small>Dung lượng điển hình</small></div>
      <div class="callout second"><span class="reading"><svg class="ico"><use href="#charge"/></svg><b>3,6 V</b></span><small>Điện áp danh định</small></div>
      <svg class="leaders" viewBox="0 0 100 100" aria-hidden="true">
@@ -191,7 +195,7 @@
       <div class="grid-dots"></div>
       <div class="scope" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
       <div id="viewer" tabindex="0" role="group" aria-label="Mô hình 3D. Kéo hoặc dùng phím mũi tên để xoay. Dùng phím cộng và trừ để thu phóng. Home đặt lại góc nhìn."><img src="media/cell.webp" alt="Cell pin hình trụ" class="poster" loading="lazy"></div>
-      <canvas id="leaders3d" aria-hidden="true"></canvas>
+      <div id="signal65" hidden></div><canvas id="leaders3d" aria-hidden="true"></canvas>
       <div id="partNames" role="group" aria-label="Chọn bộ phận"></div>
       <div id="zoomTools">
        <button id="zoomIn" aria-label="Phóng to"><svg class="ico"><use href="#plus"/></svg></button>
@@ -200,6 +204,8 @@
      </div>
      <div class="assembly-tools" role="group" aria-label="Điều khiển mô hình">
       <span id="modelHint"><svg class="ico"><use href="#move"/></svg>Kéo để xoay</span>
+      <button id="flow65" aria-pressed="false">Quét lớp</button>
+      <button id="back65" hidden>↙ Toàn cảnh</button>
       <button id="explode"><svg class="ico"><use href="#layerIcon"/></svg><span>Ghép lại</span></button>
       <label for="depth55" id="lensLabel" hidden>Độ cao</label>
       <input id="depth55" type="range" min="0" max="100" step="1" value="52" hidden>
@@ -232,7 +238,7 @@
       <p class="kicker"><i></i>Chẩn đoán trạng thái pin</p>
       <h2>Từ cell pin<br> đến <em>BMS.</em></h2>
       <p class="note">Ba mô hình minh họa nguyên lý. X-Ray là hiệu ứng đồ họa. Liên kết điện được giản lược, không dùng để đấu nối. Độ dày các lớp và khoảng cách giữa các bộ phận được điều chỉnh để dễ quan sát.</p>
-      <div class="versions"><span>BMS Lab · V6.0</span><a href="v55.html" target="_blank" rel="noopener">Mở bản V5.5 ↗</a><a id="past5" href="v5.html" target="_blank" rel="noopener">Mở bản V5.0 ↗</a><a id="past41" href="v41.html" target="_blank" rel="noopener">Mở bản V4.1 ↗</a><a id="pastVersion" href="v4.html" target="_blank" rel="noopener">Mở bản V4.0 ↗</a></div>
+      <div class="versions"><span>BMS Lab · V6.5</span><a href="v6.html" target="_blank" rel="noopener">Mở bản V6.0 ↗</a><a href="v55.html" target="_blank" rel="noopener">Mở bản V5.5 ↗</a><a id="past5" href="v5.html" target="_blank" rel="noopener">Mở bản V5.0 ↗</a><a id="past41" href="v41.html" target="_blank" rel="noopener">Mở bản V4.1 ↗</a><a id="pastVersion" href="v4.html" target="_blank" rel="noopener">Mở bản V4.0 ↗</a></div>
      </div>
      <div id="layers" class="accordion">
       <details open><summary><svg class="ico"><use href="#layerIcon"/></svg>Cuộn điện cực</summary><p>Khi pin xả, ion Li⁺ đi từ cực âm qua chất điện phân đến cực dương. Electron đi theo mạch ngoài để cấp điện cho thiết bị. Màng ngăn giữ hai điện cực cách nhau.</p></details>

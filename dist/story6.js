@@ -248,18 +248,26 @@ const filmStudio=(()=>{
       label(3,'BMS · 8S',.76,.11,E(.957,.99));
     }
   }
+  let sampling=null,wheelStamp=0;
   function wake(){if((live||full)&&!document.hidden&&!raf)raf=requestAnimationFrame(frame)}
   function draw(t){
+    const begin=sampling?performance.now():0;
     position=limit(t);
     const id=Math.round(position*N);
     if(id!==wanted){
       const newDir=Math.sign(id-wanted),turn=newDir!==dir;
       dir=newDir;wanted=id;request(turn||cut||id===0||id===N);
     }
+    const previous=shown;
     display();
     if(position!==lastPaint){
       paint(position);lastPaint=position;
       dial.style.transform='translate(-50%,-50%) rotate('+(position*102).toFixed(2)+'deg)';
+    }
+    if(sampling&&shown!==previous)sampling.push(performance.now()-begin);
+    if(perf&&wheelStamp&&shown!==previous){
+      meter.textContent='Cuộn → vẽ '+Math.round(performance.now()-wheelStamp)+' ms · '+shown+'/'+wanted;
+      wheelStamp=0;
     }
   }
   // Absolute native coordinates. Only an isolated, coarse mouse detent gets
@@ -285,7 +293,7 @@ const filmStudio=(()=>{
       if(clock>=1)pause();else wake();
     }else if(full||!moving)draw(position);
     else scrub(limit((scrollY-start)/span),now);
-    if(perf&&shown>=0){
+    if(perf&&shown>=0&&!sampling&&!wheelStamp&&!meter.textContent.startsWith('p95')&&!meter.textContent.startsWith('Cuộn')){
       const gap=now-priorTime;
       if(gap>0&&gap<150)worstGap=Math.max(worstGap,gap);
       priorTime=now;draws++;hits+=shown===wanted;
@@ -331,6 +339,7 @@ const filmStudio=(()=>{
   function fullState(){
     full=document.fullscreenElement===film||film.classList.contains('theatre');
     document.documentElement.classList.toggle('show6',full);
+    if(perf)$('#test6').hidden=full;
     expand.title=expand.ariaLabel=full?'Thoát toàn màn hình':'Toàn màn hình';
     setIcon(expand,full?'collapseView':'expandView');
     if(full){connect();film.focus({preventScroll:true})}
@@ -349,6 +358,7 @@ const filmStudio=(()=>{
   film.addEventListener('wheel',e=>{
     if(e.ctrlKey||!e.deltaY)return;
     if(playing)pause();
+    if(perf)wheelStamp=e.timeStamp;
     if(!full)return;
     if(moving)draw(position+Math.sign(e.deltaY)*Math.min(.08,Math.abs(e.deltaY)*(e.deltaMode===1?16:e.deltaMode===2?height:1)/Math.max(2800,height*4.65)));
     else if(performance.now()-lastEvent>240){lastEvent=performance.now();jump(Math.max(0,Math.min(6,current+Math.sign(e.deltaY))))}
@@ -379,39 +389,43 @@ const filmStudio=(()=>{
     }
     measure();request(true);wake();
   }
-  // Optional local test. Use the same native scroll and presentation path
-  // as ordinary input. No analytics or network reporting.
+  // Opt-in, local only. Compare idle callbacks and the same scroll path.
   if(perf){
     const test=$('#test6');
     let trial=null;
     test.hidden=false;
     test.onclick=()=>{
       if(trial||!moving||full)return;
-      pause();measure();test.disabled=true;
-      const output=[],duration=7800;
-      let first=0,last=0,match=0,observed=0;
-      const interrupt=()=>{trial=null;test.disabled=false;test.textContent='Đo lại'};
+      pause();measure();test.disabled=true;wheelStamp=0;
+      const intervals=[],idle=[],duration=7800;
+      let origin=0,first=0,last=0,match=0,observed=0;
       const stop=()=>{
-        interrupt();
+        trial=null;test.disabled=false;test.textContent='Đo lại';sampling=null;
         for(const type of ['wheel','pointerdown','keydown'])window.removeEventListener(type,stop);
       };
+      const p95=list=>list.length?list.sort((a,b)=>a-b)[Math.floor(list.length*.95)].toFixed(1):'—';
       function sample(now){
         if(!trial)return;
-        if(!first)first=now;
+        if(!origin)origin=now;
+        if(!first){
+          if(last)idle.push(now-last);
+          if(now-origin<3100){last=now;trial=requestAnimationFrame(sample);return}
+          first=now;last=0;sampling=[];test.textContent='Đang cuộn…';
+        }
         const elapsed=now-first;
         if(last){
-          output.push(now-last);
-          match+=wanted===shown;observed++;
+          intervals.push(now-last);match+=wanted===shown;observed++;
         }
         last=now;
         const k=limit(elapsed/duration);
         window.scrollTo({top:start+span*(1-Math.abs(2*k-1)),behavior:'instant'});
         if(k<1){trial=requestAnimationFrame(sample);return}
-        stop();
-        output.sort((a,b)=>a-b);
-        const p95=output[Math.floor(output.length*.95)];
-        test.textContent=(1000*observed/elapsed).toFixed(1)+' Hz · p95 '+p95.toFixed(1)+' ms · '+Math.round(100*match/observed)+'% khớp';
+        const result='p95 · Đứng yên '+p95(idle)+' ms · Cuộn '+p95(intervals)+' ms · Vẽ '+p95(sampling)+' ms';
+        stop();meter.textContent=result;
+        test.textContent=(1000*observed/elapsed).toFixed(1)+' Hz · '+Math.round(100*match/observed)+'% khớp';
+        test.title=result;
       }
+      test.textContent='Đang đo nền…';
       for(const type of ['wheel','pointerdown','keydown'])window.addEventListener(type,stop,{passive:true});
       trial=requestAnimationFrame(sample);
     };
@@ -421,7 +435,12 @@ const filmStudio=(()=>{
   mode();paint(position);resize();
   new ResizeObserver(measure).observe($('.hero'));
   document.addEventListener('motionchange',mode);
-  document.addEventListener('scroll',wake,{passive:true});
+  // Read the latest scroll position in the native scroll event. No wheel
+  // interception, scroll lock or extra frame of latency during free scrolling.
+  document.addEventListener('scroll',()=>{
+    if(!live||playing||full||!moving||document.hidden||!width||!height)return;
+    scrub(limit((scrollY-start)/span),performance.now());
+  },{passive:true});
   window.addEventListener('online',()=>{if(active)request(true)});
   document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();else wake()});
   new ResizeObserver(resize).observe(stage);

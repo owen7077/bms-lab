@@ -1,0 +1,46 @@
+#bo-pin{position:absolute;top:0;left:0;scroll-margin-top:6px}
+#anatomy.pack{--accent:#70fbee;--beam:107,234,240}
+.pack #insideTitle em{background-image:linear-gradient(105deg,#84ffdf,#6ecaff)}
+#anatomy{--stage-h:clamp(355px,48svh,620px)}
+#anatomy.wide{--stage-h:max(284px,calc(100dvh - 432px))}
+#anatomy .hardware-head{flex-wrap:wrap}
+#anatomy .optic,#packSettings{display:flex;align-items:center;gap:14px}
+#anatomy .optic{margin:17px auto 0;justify-content:space-between;max-width:1420px;flex-wrap:wrap}
+#anatomy .optic button{font-size:.865rem;gap:7px;min-height:37px;padding:.52em 1.08em}
+#anatomy .optic button[aria-pressed=true]{color:var(--accent)}
+#anatomy .optic .ico{width:17px;height:17px}
+#anatomy #lensTip{font-size:.875rem;color:#acbfd0}
+#anatomy #packStats{font:normal .88rem var(--mono);color:var(--accent);white-space:nowrap}
+#anatomy #wiring button{font:.835rem var(--mono)}
+#anatomy.pack .pin{font-size:clamp(.8rem,1.1vw,1.04rem)}
+.pack #model:not(.clean) #zoomTools{top:auto;bottom:3%;padding-left:0}
+.pack #model .pin.left{left:1%}
+.pack #model .pin.right{right:1%}
+#anatomy.scanned #modelHint{display:none}
+#depth55{--depth:52%;appearance:none;background:transparent;min-width:40px;width:clamp(105px,20vw,320px);height:36px;cursor:pointer;margin:0;touch-action:pan-y;accent-color:var(--accent)}
+#depth55::-webkit-slider-runnable-track{background:linear-gradient(to right,var(--accent) var(--depth),#2a4050 var(--depth));height:4px;border-radius:10px}
+#depth55::-webkit-slider-thumb{appearance:none;width:16px;height:16px;margin-top:-6px;border-radius:50%;background:#fff;box-shadow:0 0 12px #75ffff82}
+#depthValue{font:.82rem var(--mono);color:var(--accent);width:4.3ch}
+#lensLabel{color:#e2f7ff;font-weight:bold;font-size:.86rem;white-space:nowrap;padding-left:12px}
+#filmObject canvas,#filmInk{transform:translateZ(0)}
+#filmObject{contain:layout paint}
+#hanh-trinh .film:before{will-change:opacity}
+#hanh-trinh .film-chapters i:before{will-change:transform}
+#hanh-trinh .film-body{contain:layout}
+@media(max-width:1120px){
+ #anatomy #insideTitle{font-size:clamp(1.62rem,3.23vw,2.3rem)}
+ #anatomy #modelTypes button{font-size:.81rem;padding-inline:11px}
+ #anatomy .hardware-head{gap:10px}
+ #anatomy #modelDocs{font-size:.82rem;padding-inline:10px}
+ #anatomy .optic button{padding-inline:10px}
+}
+@media(max-width:895px){
+ #anatomy #lensTip,#anatomy #modelTypes .ico{display:none}
+ #anatomy .optic,#anatomy .hardware-head{justify-content:center;gap:8px}
+ #anatomy #packSettings{gap:8px}
+ #anatomy #packStats{font-size:.78rem}
+ #anatomy.pack .pin{font-size:.75rem}
+ #anatomy #modelTypes button,#anatomy #modelDocs,#anatomy .optic button{padding-inline:6px;font-size:.76rem}
+ #anatomy .model-picker{flex-wrap:wrap;justify-content:center}
+ #anatomy #depth55{flex:1}
+}

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#040b0f">
 <meta name="description" content="BMS Lab · Đề tài 90, Vật lý 3 tại HCMUTE. Tách lớp cell Li-ion và bo mạch BMS trong không gian 3D, xem chu kỳ nạp xả và đối chiếu kết quả của nhóm trên 12 cell P42A.">
-<title>BMS Lab 5.0 — Hành trình 3D từ cell pin đến BMS</title>
+<title>BMS Lab 5.5 — Cell Li-ion, bộ pin 3D và BMS</title>
 <link rel="icon" href="media/mark.svg" type="image/svg+xml">
 <link rel="preload" as="font" type="font/woff" href="fonts/Manrope_700Bold.woff" crossorigin>
 <link rel="preload" as="image" href="media/cell.webp">
@@ -14,17 +14,18 @@
 <link rel="stylesheet" href="motion.css">
 <script defer src="vendor/dock.js"></script>
 <script defer src="sources.js"></script>
-<script defer src="ui.js"></script>
+<script defer src="ui55.js"></script>
 <script defer src="waves.js"></script>
 <script defer src="data/lab.js"></script>
 <script defer src="lab.js"></script>
 <link rel="stylesheet" href="anatomy.css">
 <link rel="stylesheet" href="viewer41.css">
 <link rel="stylesheet" href="story5.css">
-<script defer src="hardware5.js"></script>
-<script defer src="studio5.js"></script>
-<script defer src="story5-270c2fa.js"></script>
-<script defer src="model5.js"></script>
+<link rel="stylesheet" href="viewer55.css">
+<script defer src="hardware55.js"></script>
+<script defer src="studio55.js"></script>
+<script defer src="story55.js"></script>
+<script defer src="model55.js"></script>
 <script defer src="motion.js"></script>
 </head>
 <body>
@@ -151,6 +152,7 @@
   </div>
  </section>
  <section id="cau-tao" class="cutaway page" aria-labelledby="insideTitle">
+   <span id="bo-pin" aria-hidden="true"></span>
    <span id="bo-bms" aria-hidden="true"></span>
    <div class="wrap">
     <div id="anatomy">
@@ -160,9 +162,24 @@
       <div class="tabs" id="modelTypes" role="group" aria-label="Chọn mô hình 3D">
        <button aria-pressed="true"><svg class="ico"><use href="#battery"/></svg>Cell pin</button>
        <button aria-pressed="false"><svg class="ico"><use href="#chip"/></svg>Bo BMS</button>
+       <button aria-pressed="false"><svg class="ico"><use href="#cube"/></svg>Bộ pin</button>
       </div>
       <button id="modelDocs" aria-haspopup="dialog" aria-controls="evidence"><svg class="ico" aria-hidden="true"><use href="#book"/></svg>Nguồn 3D</button>
       </div>
+     </div>
+     <div class="optic">
+      <div class="tabs" id="lenses" role="group" aria-label="Chế độ xem">
+       <button aria-pressed="true"><svg class="ico"><use href="#layerIcon"/></svg>Tách lớp</button>
+       <button aria-pressed="false"><svg class="ico" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5m-1-3h20M9 7v10m6-10v10"/></svg>X-Ray</button>
+       <button aria-pressed="false"><svg class="ico" viewBox="0 0 24 24"><ellipse cx="12" cy="9" rx="8" ry="4"/><ellipse cx="12" cy="9" rx="3" ry="1.5"/><path d="M4 9v6c0 5 16 5 16 0V9"/></svg>Mặt cắt</button>
+      </div>
+      <div id="packSettings" hidden>
+       <div class="tabs" id="wiring" role="group" aria-label="Cấu hình tám cell">
+        <button aria-pressed="true">8S1P</button><button aria-pressed="false">4S2P</button>
+       </div>
+       <output id="packStats" aria-live="polite">28,8 V · 4,2 Ah</output>
+      </div>
+      <p id="lensTip">Chọn X-Ray để nhìn xuyên vỏ.</p>
      </div>
      <div class="model" id="model">
       <div class="grid-dots"></div>
@@ -178,6 +195,9 @@
      <div class="assembly-tools" role="group" aria-label="Điều khiển mô hình">
       <span id="modelHint"><svg class="ico"><use href="#move"/></svg>Kéo để xoay</span>
       <button id="explode"><svg class="ico"><use href="#layerIcon"/></svg><span>Ghép lại</span></button>
+      <label for="depth55" id="lensLabel" hidden>Độ cao</label>
+      <input id="depth55" type="range" min="0" max="100" step="1" value="52" hidden>
+      <output id="depthValue" for="depth55" hidden>52%</output>
       <input id="separation" type="range" min="0" max="100" value="100" aria-label="Độ tách lớp">
       <output id="degree" for="separation">100%</output>
       <div class="toolset">
@@ -205,8 +225,8 @@
      <div class="inner-copy">
       <p class="kicker"><i></i>Chẩn đoán trạng thái pin</p>
       <h2>Từ cell pin<br> đến <em>BMS.</em></h2>
-      <p class="note">Hai mô hình minh họa nguyên lý. Độ dày các lớp và khoảng cách giữa các bộ phận được điều chỉnh để dễ quan sát.</p>
-      <div class="versions"><span>BMS Lab · V5.0</span><a id="past41" href="v41.html" target="_blank" rel="noopener">Mở bản V4.1 ↗</a><a id="pastVersion" href="v4.html" target="_blank" rel="noopener">Mở bản V4.0 ↗</a></div>
+      <p class="note">Ba mô hình minh họa nguyên lý. X-Ray là hiệu ứng đồ họa. Liên kết điện được giản lược, không dùng để đấu nối. Độ dày các lớp và khoảng cách giữa các bộ phận được điều chỉnh để dễ quan sát.</p>
+      <div class="versions"><span>BMS Lab · V5.5</span><a id="past5" href="v5.html" target="_blank" rel="noopener">Mở bản V5.0 ↗</a><a id="past41" href="v41.html" target="_blank" rel="noopener">Mở bản V4.1 ↗</a><a id="pastVersion" href="v4.html" target="_blank" rel="noopener">Mở bản V4.0 ↗</a></div>
      </div>
      <div id="layers" class="accordion">
       <details open><summary><svg class="ico"><use href="#layerIcon"/></svg>Cuộn điện cực</summary><p>Khi pin xả, ion Li⁺ đi từ cực âm qua chất điện phân đến cực dương. Electron đi theo mạch ngoài để cấp điện cho thiết bị. Màng ngăn giữ hai điện cực cách nhau.</p></details>

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#040b0f">
 <meta name="description" content="BMS Lab · Đề tài 90, Vật lý 3 tại HCMUTE. Tách lớp cell Li-ion và bo mạch BMS trong không gian 3D, xem chu kỳ nạp xả và đối chiếu kết quả của nhóm trên 12 cell P42A.">
-<title>BMS Lab 7.0 — Cell Li-ion, bộ pin 3D và BMS</title>
+<title>BMS Lab 7.5 — Cell Li-ion, bộ pin 3D và BMS</title>
 <link rel="icon" href="media/mark.svg" type="image/svg+xml">
 <link rel="preload" as="font" type="font/woff" href="fonts/Manrope_700Bold.woff" crossorigin>
 <link rel="preload" as="image" href="section-65.webp">
@@ -32,6 +32,8 @@
 <script defer src="motion65.js"></script>
 <link rel="stylesheet" href="show7.css">
 <script defer src="show7.js"></script>
+<link rel="stylesheet" href="bench75.css">
+<script defer src="bench75.js"></script>
 </head>
 <body>
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -99,10 +101,12 @@
      <button id="seeDemo" class="btn primary" aria-haspopup="dialog" aria-controls="demo" hidden></button>
      <a class="btn glass" href="#mo-phong" id="startSim"><svg class="ico video-ico"><use href="#play"/></svg>Xem mô phỏng</a>
     </div>
-    <button id="open7" aria-haspopup="dialog" aria-controls="show7">
+    <div id="shortcuts75"><button id="open7" aria-haspopup="dialog" aria-controls="show7">
      <svg width="23" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="3"/><path d="m10 7 5 3-5 3zM12 17v4m-4 0h8"/></svg>
      Trình chiếu <span>60 GIÂY</span><i aria-hidden="true">↗</i>
     </button>
+     <button id="open75" aria-haspopup="dialog" aria-controls="bench75"><svg class="ico" aria-hidden="true"><use href="#activity"/></svg>So sánh 12 cell <i aria-hidden="true">↗</i></button>
+    </div>
    </div>
    <div class="exhibit" role="region" aria-label="Minh họa hệ thống pin" aria-roledescription="Bộ ảnh">
     <div class="product" id="product">
@@ -244,7 +248,7 @@
       <p class="kicker"><i></i>Chẩn đoán trạng thái pin</p>
       <h2>Từ cell pin<br> đến <em>BMS.</em></h2>
       <p class="note">Ba mô hình minh họa nguyên lý. X-Ray là hiệu ứng đồ họa. Liên kết điện được giản lược, không dùng để đấu nối. Độ dày các lớp và khoảng cách giữa các bộ phận được điều chỉnh để dễ quan sát.</p>
-      <div class="versions"><span>BMS Lab · V7.0</span><a href="v65.html" target="_blank" rel="noopener">Mở bản V6.5 ↗</a><a href="v6.html" target="_blank" rel="noopener">Mở bản V6.0 ↗</a><a href="v55.html" target="_blank" rel="noopener">Mở bản V5.5 ↗</a><a id="past5" href="v5.html" target="_blank" rel="noopener">Mở bản V5.0 ↗</a><a id="past41" href="v41.html" target="_blank" rel="noopener">Mở bản V4.1 ↗</a><a id="pastVersion" href="v4.html" target="_blank" rel="noopener">Mở bản V4.0 ↗</a></div>
+      <div class="versions"><span>BMS Lab · V7.5</span><a href="v7.html" target="_blank" rel="noopener">Mở bản V7.0 ↗</a><a href="v65.html" target="_blank" rel="noopener">Mở bản V6.5 ↗</a><a href="v6.html" target="_blank" rel="noopener">Mở bản V6.0 ↗</a><a href="v55.html" target="_blank" rel="noopener">Mở bản V5.5 ↗</a><a id="past5" href="v5.html" target="_blank" rel="noopener">Mở bản V5.0 ↗</a><a id="past41" href="v41.html" target="_blank" rel="noopener">Mở bản V4.1 ↗</a><a id="pastVersion" href="v4.html" target="_blank" rel="noopener">Mở bản V4.0 ↗</a></div>
      </div>
      <div id="layers" class="accordion">
       <details open><summary><svg class="ico"><use href="#layerIcon"/></svg>Cuộn điện cực</summary><p>Khi pin xả, ion Li⁺ đi từ cực âm qua chất điện phân đến cực dương. Electron đi theo mạch ngoài để cấp điện cho thiết bị. Màng ngăn giữ hai điện cực cách nhau.</p></details>
@@ -281,7 +285,7 @@
  </section>
  <section id="nghien-cuu" class="page research" aria-labelledby="dataTitle">
   <div class="wrap">
-   <div class="section-head"><div><p class="kicker"><i></i>Dữ liệu đo · P42A · 25 °C</p><h2 id="dataTitle">Dấu vết <em>xung xả.</em></h2></div><p>Dòng xả gần như giữ nguyên, nhưng điện áp vẫn giảm. Nhóm so sánh các mô hình trên 12 cell tại ba mốc điện áp.</p></div>
+   <div class="section-head"><div><p class="kicker"><i></i>Dữ liệu đo · P42A · 25 °C</p><h2 id="dataTitle">Dấu vết <em>xung xả.</em></h2></div><p>Dòng xả gần như giữ nguyên, nhưng điện áp vẫn giảm. Nhóm so sánh các mô hình trên 12 cell tại ba mốc điện áp.<br><button class="link75" id="research75" aria-haspopup="dialog" aria-controls="bench75">Mở bàn thử 12 cell ↗</button></p></div>
    <div class="panel-controls">
     <div class="tabs" id="studies" role="group" aria-label="Phương pháp đối chiếu"><button aria-pressed="true">Kiểm tra chéo</button><button aria-pressed="false">Chia 6/6</button><button aria-pressed="false">A10–A12</button></div>
     <div class="selectors">
@@ -381,5 +385,58 @@
   </div>
  </div>
 </dialog>
+<dialog id="bench75" aria-labelledby="title75">
+ <div class="frame75">
+  <div class="top75">
+   <div class="brand"><img src="media/mark.svg" width="42" height="34" alt="">BMS<span>Lab</span></div>
+   <span class="tag75">NGHIÊN CỨU <i>/</i> P42A <i>/</i> 25 °C</span>
+   <button class="file75" id="share75" title="Sao chép liên kết đến đúng mẫu và hai đường đang xem"><svg class="ico" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.2 0l3.2-3.2a5 5 0 0 0-7.1-7.1l-1.9 1.9M14 11a5 5 0 0 0-7.2 0l-3.2 3.2a5 5 0 0 0 7.1 7.1l1.9-1.9"/></svg><span>Chép liên kết</span></button>
+   <input id="copy75" readonly aria-label="Liên kết đến phép so sánh" hidden>
+   <a href="data/kiem_tra_cheo.csv" download class="file75"><svg class="ico"><use href="#file"/></svg> CSV gốc</a>
+   <button id="close75" class="circle" aria-label="Đóng bàn thử" title="Đóng (Esc)" autofocus><svg class="ico"><use href="#close"/></svg></button>
+  </div>
+  <div class="head75">
+   <h2 id="title75">Xung xả trên <span>12 cell.</span></h2>
+   <div id="levels75" role="group" aria-label="Điện áp trước xung">
+    <span>Điện áp trước xung</span>
+    <div><button data-level="3.4">3,4 V</button><button data-level="3.7" aria-pressed="true">3,7 V</button><button data-level="4.0">4,0 V</button></div>
+   </div>
+  </div>
+  <div class="main75">
+   <div class="array75">
+    <div class="row75">
+     <h3>Sụt áp đo được <small>mV</small></h3>
+     <button id="order75" aria-pressed="false" title="Xếp theo sụt áp từ cao xuống thấp"><svg viewBox="0 0 20 20" class="ico"><path d="M3 4h9M3 10h6M3 16h3M15 4v12m-3-3 3 3 3-3"/></svg><span>Xếp theo giá trị</span></button>
+    </div>
+    <div id="rack75" role="group" aria-label="Chọn cell để xem đường đo"></div>
+    <div class="scale75"><span id="low75"></span><i></i><span id="high75"></span><button id="pair75" title="So sánh hai cell sụt áp cao nhất và thấp nhất tại mẫu này">So cao nhất và thấp nhất ↗</button></div>
+   </div>
+   <div class="read75">
+    <div class="row75">
+     <h3 id="cell75"></h3>
+     <label class="against75">So với <select id="ref75" aria-label="Chọn mô hình hoặc cell đối chiếu"></select></label>
+    </div>
+    <div class="stats75">
+     <div><span id="real75"></span><strong id="value75"></strong></div>
+     <div><span id="other75"></span><strong id="pred75"></strong></div>
+     <div><span>Chênh lệch tuyệt đối</span><strong id="diff75"></strong></div>
+    </div>
+    <div id="plot75" role="img" aria-label="Sụt áp theo thời gian"></div>
+    <div id="stamp75"></div>
+   </div>
+  </div>
+  <div class="transport75">
+   <button id="run75" class="circle" aria-label="Phát lại xung xả"><svg class="ico"><use href="#play"/></svg></button>
+   <div class="time75"><span>Mẫu <b id="sample75"></b> / 6</span><strong id="clock75"></strong></div>
+   <div id="steps75" role="group" aria-label="Chọn một trong sáu mẫu"></div>
+   <div id="nav75"><button id="prev75" class="circle" title="Mẫu trước (←)" aria-label="Mẫu trước"><svg class="ico"><use href="#prev"/></svg></button><button id="next75" class="circle" aria-label="Mẫu sau" title="Mẫu sau (→)"><svg class="ico"><use href="#next"/></svg></button></div>
+  </div>
+  <div class="note75">
+   <p>12 cell được đo riêng. Màu thể hiện sụt áp tương đối ở từng mẫu, không biểu thị nhiệt độ hay mức an toàn.</p>
+   <a id="paper75" target="_blank" rel="noopener noreferrer">Khan và cộng sự (2025) · TL028 ↗</a>
+  </div>
+ </div>
+</dialog>
+
 </body>
 </html>

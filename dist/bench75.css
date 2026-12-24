@@ -108,3 +108,11 @@
 #bench75 .file75{white-space:nowrap}
 #bench75 .stats75 div:nth-child(3) span{line-height:1.25}
 @media(max-width:780px){.top75{gap:10px;flex-wrap:wrap}.file75{padding:0}.file75 svg{display:none}.top75 .brand{font-size:17px}.scale75 #pair75{max-width:45%;line-height:1.3}}
+#bench75 .top75{position:relative}
+#bench75 #copy75:not([hidden]){position:absolute;right:0;top:calc(100% + 5px);width:min(100%,490px);z-index:3;background:#0c2031;border:1px solid #6afada60;box-shadow:0 6px 25px #010913bd;border-radius:8px;font-size:13px}
+#copy75::selection{background:#156f70;color:white}
+#bench75 .stats75 strong{cursor:help}
+@media(min-width:950px){
+ .top75:has(#copy75:not([hidden])) .tag75{visibility:hidden}
+ #bench75 #copy75:not([hidden]){left:190px;top:50%;transform:translateY(-50%);width:min(34vw,580px)}
+}

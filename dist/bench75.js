@@ -124,6 +124,9 @@
     $('#real75').textContent=name+' đo được';
     $('#other75').textContent=ref+(isCell(ref)?' đo được':' dự đoán');
     $('#value75').textContent=unit(v.x);$('#pred75').textContent=unit(v.y);$('#diff75').textContent=unit(v.diff);
+    for(const [key,val] of [['value75',v.x],['pred75',v.y],['diff75',v.diff]]){
+      $('#'+key).title=vn(val,4)+' mV';
+    }
     $('#stamp75').textContent=isCell(ref)?'Mẫu '+(k+1)+'  ·  '+name+' tại '+time(v.timeA)+'  ·  '+ref+' tại '+time(v.timeB):
       'Kiểm tra chéo  ·  Giữ riêng '+name+', khớp mô hình trên 11 cell còn lại ở 3,7 V.';
     panel.setAttribute('aria-label','Sụt áp theo thời gian. '+name+' '+unit(v.x)+', '+ref+' '+unit(v.y)+'. Nhấp vào biểu đồ để chọn mẫu.');
@@ -174,15 +177,19 @@
     stop();clearTimeout(copyTimer);
     const link=new URL('v75.html',location.href);
     link.search=new URLSearchParams({lab:'12',v:level,cell:name,ref,sample:k+1,rank:sorted?1:0});
+    copy.value=link.href;copy.hidden=false;copy.focus();copy.select();
     try{
       await navigator.clipboard.writeText(link.href);
+      if(copy.hidden)return;
       $('span',share).textContent='Đã chép';
     }catch{
-      copy.hidden=false;copy.value=link.href;copy.focus();copy.select();
+      if(copy.hidden)return;
       $('span',share).textContent='Nhấn Ctrl+C';
     }
     copyTimer=setTimeout(()=>{$('span',share).textContent='Chép liên kết'},3800);
   };
+  copy.onclick=()=>copy.select();
+  copy.onblur=()=>{copy.hidden=true};
   function open(fromResearch){
     if(document.querySelector('dialog[open]'))return;
     if(fromResearch){

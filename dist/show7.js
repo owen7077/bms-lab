@@ -7,11 +7,11 @@
       facts:['Điện áp danh định','3,6 V','Dung lượng điển hình','4,2 Ah'],go:['Khám phá từng lớp','#cau-tao'],
       kind:'cell',rgb:[94,249,211],pins:[[0,'Cực dương',1,.18],[4,'Cuộn điện cực',0,.44],[9,'Lá đồng',1,.80]]},
     {nav:'Bộ pin',tag:'02 / Cấu hình 8S1P',title:['Tám cell,','một bộ pin.'],
-      text:'Khi tám cell mắc nối tiếp, điện áp của chúng cộng lại. BMS theo dõi từng cell vì điện áp toàn bộ pin có thể che khuất chênh lệch giữa các cell.',
+      text:'Điện áp tám cell mắc nối tiếp cộng lại thành 28,8 V danh định. Hai bộ pin có cùng điện áp tổng vẫn có thể khác nhau ở từng cell.',
       facts:['Điện áp danh định','28,8 V','Dung lượng điển hình','4,2 Ah'],go:['So sánh hai cấu hình','#bo-pin'],
       kind:'pack',rgb:[104,224,246],pins:[[1,'Bo BMS',0,.17],[5,'Cụm cell',1,.43],[8,'Tấm truyền nhiệt',1,.86]]},
-    {nav:'Bo BMS',tag:'03 / Đường tín hiệu minh họa',title:['Từ tín hiệu','đến quyết định.'],
-      text:'Khối đo AFE đọc điện áp từng cell. Vi điều khiển xử lý tín hiệu để điều khiển đóng, ngắt mạch công suất qua MOSFET.',
+    {nav:'Bo BMS',tag:'03 / Đường tín hiệu minh họa',title:['BMS xử lý','tín hiệu.'],
+      text:'Khối đo AFE đọc điện áp từng cell. Vi điều khiển MCU xử lý tín hiệu và ra lệnh cho MOSFET đóng hoặc ngắt đường dẫn dòng điện.',
       facts:['Khối đo','AFE','Khối xử lý','MCU'],go:['Xem cận cảnh bo mạch','#bo-bms'],
       kind:'board',rgb:[141,185,255],pins:[[2,'AFE',0,.60],[3,'MCU',0,.13],[6,'MOSFET',1,.84]]},
     {nav:'Mô phỏng',tag:'04 / Mô phỏng Thévenin 1RC',title:['Xả, nghỉ','rồi nạp.'],
@@ -40,7 +40,7 @@
   }
   function prepare(){
     if(initializing||failed)return;
-    initializing=loadHardware().then(()=>{
+    initializing=Promise.race([loadHardware(),new Promise((_,fail)=>setTimeout(()=>fail(new Error('timeout')),8000))]).then(()=>{
       T=window.THREE;camera=new T.OrthographicCamera(-1,1,1,-1,.05,100);
       engine=hardwareStudio.create(T,host,()=>{dirty=true;invalidate()});
       $('#loading7').hidden=true;dirty=true;invalidate();
@@ -154,6 +154,9 @@
     if(!dlg.open)return;
     const i=Math.min(4,Math.floor(ms/12000)),t=clamp(ms/12000-i),switched=i!==index;
     if(switched)change(i);
+    // A short fade at the edit point leaves controls and clock stable.
+    const fade=moving&&playing&&i<4?1-ease((t-.976)/.024):1;
+    stage.style.opacity=String(fade);
     if(i<3){
       if(force||switched||now-last>=(engine?.interval??17)-.75){
         last=now;
@@ -178,6 +181,11 @@
   }
   function tick(now){
     if(!dlg.open||!playing)return;
+    // Preserve the opening shot on a slow first download. A failed load
+    // uses the local poster and releases the clock as well.
+    if(!engine&&!failed&&index<3){
+      origin=now-ms;raf=requestAnimationFrame(tick);return;
+    }
     ms=Math.min(60000,Math.max(0,now-origin));
     if(ms>=60000){pause();return}
     render(now);raf=requestAnimationFrame(tick);
@@ -187,6 +195,7 @@
   }
   function start(){
     if(ms>=60000)ms=0;
+    if(document.hidden)return;
     playing=true;controls();origin=performance.now()-ms;
     render(performance.now(),true);raf=requestAnimationFrame(tick);
   }

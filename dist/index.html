@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#040b0f">
 <meta name="description" content="BMS Lab · Đề tài 90, Vật lý 3 tại HCMUTE. Tách lớp cell Li-ion và bo mạch BMS trong không gian 3D, xem chu kỳ nạp xả và đối chiếu kết quả của nhóm trên 12 cell P42A.">
-<title>BMS Lab 5.5 — Cell Li-ion, bộ pin 3D và BMS</title>
+<title>BMS Lab 6.0 — Cell Li-ion, bộ pin 3D và BMS</title>
 <link rel="icon" href="media/mark.svg" type="image/svg+xml">
 <link rel="preload" as="font" type="font/woff" href="fonts/Manrope_700Bold.woff" crossorigin>
 <link rel="preload" as="image" href="media/cell.webp">
@@ -23,8 +23,10 @@
 <link rel="stylesheet" href="story5.css">
 <link rel="stylesheet" href="viewer55.css">
 <script defer src="hardware55.js"></script>
-<script defer src="studio55.js"></script>
-<script defer src="story55.js"></script>
+<script defer src="studio6.js"></script>
+<link rel="stylesheet" href="film6.css">
+<script defer src="decode6.js"></script>
+<script defer src="story60.js"></script>
 <script defer src="model55.js"></script>
 <script defer src="motion.js"></script>
 </head>
@@ -125,7 +127,7 @@
   </div>
  </section>
  <section id="hanh-trinh" aria-label="Hành trình 3D từ cell pin đến hệ thống quản lý pin">
-  <div class="film">
+  <div class="film" tabindex="-1">
    <div class="film-body wrap">
     <div class="scene-copy">
      <div class="scene-tag"><i></i>Hành trình 3D <span id="shotNo">01 / 07</span></div>
@@ -139,13 +141,17 @@
      </div>
     </div>
     <div id="cinema" role="img" aria-label="Cell pin Li-ion 21700">
-     <div id="filmObject"><img src="media/cell.webp" alt=""></div>
+     <div id="dial6" aria-hidden="true"></div><div id="filmObject"><img src="media/cell.webp" alt=""></div>
      <canvas id="filmInk" aria-hidden="true"></canvas>
     </div>
    </div>
    <div class="film-rail wrap">
     <div class="rail-meta"><span id="filmHint"><svg class="ico"><use href="#mouse"/></svg><span>Cuộn hoặc chọn cảnh</span></span>
-     <div class="film-steps"><button id="filmPrev" aria-label="Cảnh trước"><svg class="ico"><use href="#prev"/></svg></button><button id="filmNext" aria-label="Cảnh tiếp"><svg class="ico"><use href="#next"/></svg></button></div>
+     <div class="film-steps">
+      <output hidden id="meter6" aria-live="off"></output>
+      <button hidden id="test6">Đo cuộn</button>
+      <button id="play6" aria-label="Phát hành trình" title="Phát hành trình" aria-pressed="false"><svg class="ico"><use href="#play"/></svg></button>
+      <button id="expand6" aria-label="Toàn màn hình" title="Toàn màn hình"><svg class="ico"><use href="#expandView"/></svg></button><button id="filmPrev" aria-label="Cảnh trước"><svg class="ico"><use href="#prev"/></svg></button><button id="filmNext" aria-label="Cảnh tiếp"><svg class="ico"><use href="#next"/></svg></button></div>
     </div>
     <div class="film-chapters" role="group" aria-label="Chọn cảnh 3D"></div>
    </div>
@@ -226,7 +232,7 @@
       <p class="kicker"><i></i>Chẩn đoán trạng thái pin</p>
       <h2>Từ cell pin<br> đến <em>BMS.</em></h2>
       <p class="note">Ba mô hình minh họa nguyên lý. X-Ray là hiệu ứng đồ họa. Liên kết điện được giản lược, không dùng để đấu nối. Độ dày các lớp và khoảng cách giữa các bộ phận được điều chỉnh để dễ quan sát.</p>
-      <div class="versions"><span>BMS Lab · V5.5</span><a id="past5" href="v5.html" target="_blank" rel="noopener">Mở bản V5.0 ↗</a><a id="past41" href="v41.html" target="_blank" rel="noopener">Mở bản V4.1 ↗</a><a id="pastVersion" href="v4.html" target="_blank" rel="noopener">Mở bản V4.0 ↗</a></div>
+      <div class="versions"><span>BMS Lab · V6.0</span><a href="v55.html" target="_blank" rel="noopener">Mở bản V5.5 ↗</a><a id="past5" href="v5.html" target="_blank" rel="noopener">Mở bản V5.0 ↗</a><a id="past41" href="v41.html" target="_blank" rel="noopener">Mở bản V4.1 ↗</a><a id="pastVersion" href="v4.html" target="_blank" rel="noopener">Mở bản V4.0 ↗</a></div>
      </div>
      <div id="layers" class="accordion">
       <details open><summary><svg class="ico"><use href="#layerIcon"/></svg>Cuộn điện cực</summary><p>Khi pin xả, ion Li⁺ đi từ cực âm qua chất điện phân đến cực dương. Electron đi theo mạch ngoài để cấp điện cho thiết bị. Màng ngăn giữ hai điện cực cách nhau.</p></details>

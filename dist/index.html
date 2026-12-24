@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#040b0f">
 <meta name="description" content="BMS Lab · Đề tài 90, Vật lý 3 tại HCMUTE. Tách lớp cell Li-ion và bo mạch BMS trong không gian 3D, xem chu kỳ nạp xả và đối chiếu kết quả của nhóm trên 12 cell P42A.">
-<title>BMS Lab 7.5 — Cell Li-ion, bộ pin 3D và BMS</title>
+<title>BMS Lab 8.0 — Cell Li-ion, bộ pin 3D và BMS</title>
 <link rel="icon" href="media/mark.svg" type="image/svg+xml">
 <link rel="preload" as="font" type="font/woff" href="fonts/Manrope_700Bold.woff" crossorigin>
 <link rel="preload" as="image" href="section-65.webp">
@@ -34,6 +34,8 @@
 <script defer src="show7.js"></script>
 <link rel="stylesheet" href="bench75.css">
 <script defer src="bench75.js"></script>
+<link rel="stylesheet" href="balance8.css">
+<script defer src="balance8.js"></script>
 </head>
 <body>
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -99,6 +101,7 @@
     <div class="actions">
      <a class="btn primary" id="explore" href="#cau-tao"><svg class="ico"><use href="#cube"/></svg>Khám phá 3D</a>
      <button id="seeDemo" class="btn primary" aria-haspopup="dialog" aria-controls="demo" hidden></button>
+     <button class="btn glass" id="open8" aria-haspopup="dialog" aria-controls="balance8"><svg class="ico"><use href="#charge"/></svg>Cân bằng pin</button>
      <a class="btn glass" href="#mo-phong" id="startSim"><svg class="ico video-ico"><use href="#play"/></svg>Xem mô phỏng</a>
     </div>
     <div id="shortcuts75"><button id="open7" aria-haspopup="dialog" aria-controls="show7">
@@ -248,7 +251,7 @@
       <p class="kicker"><i></i>Chẩn đoán trạng thái pin</p>
       <h2>Từ cell pin<br> đến <em>BMS.</em></h2>
       <p class="note">Ba mô hình minh họa nguyên lý. X-Ray là hiệu ứng đồ họa. Liên kết điện được giản lược, không dùng để đấu nối. Độ dày các lớp và khoảng cách giữa các bộ phận được điều chỉnh để dễ quan sát.</p>
-      <div class="versions"><span>BMS Lab · V7.5</span><a href="v7.html" target="_blank" rel="noopener">Mở bản V7.0 ↗</a><a href="v65.html" target="_blank" rel="noopener">Mở bản V6.5 ↗</a><a href="v6.html" target="_blank" rel="noopener">Mở bản V6.0 ↗</a><a href="v55.html" target="_blank" rel="noopener">Mở bản V5.5 ↗</a><a id="past5" href="v5.html" target="_blank" rel="noopener">Mở bản V5.0 ↗</a><a id="past41" href="v41.html" target="_blank" rel="noopener">Mở bản V4.1 ↗</a><a id="pastVersion" href="v4.html" target="_blank" rel="noopener">Mở bản V4.0 ↗</a></div>
+      <div class="versions"><span>BMS Lab · V8.0</span><a href="v75.html" target="_blank" rel="noopener">Mở bản V7.5 ↗</a><a href="v7.html" target="_blank" rel="noopener">Mở bản V7.0 ↗</a><a href="v65.html" target="_blank" rel="noopener">Mở bản V6.5 ↗</a><a href="v6.html" target="_blank" rel="noopener">Mở bản V6.0 ↗</a><a href="v55.html" target="_blank" rel="noopener">Mở bản V5.5 ↗</a><a id="past5" href="v5.html" target="_blank" rel="noopener">Mở bản V5.0 ↗</a><a id="past41" href="v41.html" target="_blank" rel="noopener">Mở bản V4.1 ↗</a><a id="pastVersion" href="v4.html" target="_blank" rel="noopener">Mở bản V4.0 ↗</a></div>
      </div>
      <div id="layers" class="accordion">
       <details open><summary><svg class="ico"><use href="#layerIcon"/></svg>Cuộn điện cực</summary><p>Khi pin xả, ion Li⁺ đi từ cực âm qua chất điện phân đến cực dương. Electron đi theo mạch ngoài để cấp điện cho thiết bị. Màng ngăn giữ hai điện cực cách nhau.</p></details>
@@ -281,6 +284,7 @@
     </div>
    </div>
    <p class="insight" id="cycleFact">Sau 30 phút xả ở 2,1 A, mức sạc giảm từ 80% xuống 55%.</p>
+   <button class="link75" id="cycle8" aria-haspopup="dialog" aria-controls="balance8">Thử cân bằng 4 cell ↗</button>
   </div>
  </section>
  <section id="nghien-cuu" class="page research" aria-labelledby="dataTitle">
@@ -438,5 +442,52 @@
  </div>
 </dialog>
 
+<dialog id="balance8" aria-labelledby="title8">
+ <div class="frame8">
+  <div class="row8 top8">
+   <div class="brand"><img src="media/mark.svg" width="42" height="34" alt="">BMS<span>Lab</span></div>
+   <span class="tag8">CHƯƠNG 02 <i>/</i> MÔ PHỎNG</span>
+   <button id="share8" title="Sao chép liên kết đến cấu hình đang xem"><svg class="ico" viewBox="0 0 24 24"><path d="m9 15 6-6M10 7l2-2a5 5 0 0 1 7 7l-2 2M14 17l-2 2a5 5 0 0 1-7-7l2-2"/></svg><span aria-live="polite">Sao chép liên kết</span></button>
+   <button id="close8" class="circle" aria-label="Đóng mô phỏng" title="Đóng (Esc)"><svg class="ico"><use href="#close"/></svg></button>
+  </div>
+  <div class="row8 head8">
+   <h2 id="title8">Cân bằng <span>mức sạc.</span></h2>
+   <div id="modes8" role="group" aria-label="Phương pháp cân bằng">
+    <button aria-pressed="true"><svg class="ico"><use href="#charge"/></svg>Chủ động</button>
+    <button aria-pressed="false"><svg class="ico"><use href="#temp"/></svg>Thụ động</button>
+   </div>
+  </div>
+  <div class="work8">
+   <div class="stage8">
+    <svg id="art8" viewBox="0 0 1500 1020" role="img" aria-label="Mô hình bốn cell pin với dòng năng lượng minh họa"></svg>
+    <div class="legend8" aria-hidden="true"></div>
+   </div>
+   <div class="controls8">
+    <div class="row8 gap8"><div><div class="cap8">Độ lệch SoC</div><strong id="spread8"></strong> điểm %</div><svg id="trend8" viewBox="0 0 160 64" aria-hidden="true"><path d="M4 58H156M4 32H156M4 6H156" stroke="#aacde733" stroke-dasharray="3 5"/><path id="guide8" fill="none" stroke="#aad4e07a" stroke-dasharray="5 5"/><path id="slope8" fill="none" stroke="currentColor" stroke-width="2.5"/><circle id="dot8" r="5" fill="currentColor"/></svg></div>
+    <div class="in8">
+     <div class="row8"><b>SoC ban đầu</b><select id="preset8" aria-label="Chọn bộ mức sạc ban đầu">
+      <option>Mẫu chương 2</option><option>Một cell thấp</option><option>Gần cân bằng</option><option>Bằng nhau</option><option hidden>Tùy chỉnh</option>
+     </select></div>
+     <div id="inputs8"></div>
+    </div>
+    <div>
+     <div class="cap8">SoC mỗi cell sau cân bằng</div>
+     <div class="targets8"><div>Chủ động <strong></strong></div><div>Thụ động <strong></strong></div></div>
+    </div>
+    <p id="explain8" aria-live="polite"></p>
+   </div>
+  </div>
+  <div class="row8 transport8">
+   <button id="run8" autofocus title="Chạy hoặc tạm dừng (Space)"><svg class="ico"><use href="#play"/></svg><span>Chạy</span></button>
+   <button id="back8" class="circle" aria-label="Về đầu" title="Về đầu"><svg class="ico"><use href="#restart"/></svg></button>
+   <input id="time8" type="range" min="0" max="1000" value="0" aria-label="Tiến trình cân bằng">
+   <output for="time8" id="progress8">0%</output>
+   <button id="end8">Xem kết quả <svg class="ico"><use href="#next"/></svg></button>
+  </div>
+  <div class="row8 foot8"><span>Bốn cell cùng dung lượng. Cân bằng chủ động lý tưởng, bỏ qua tổn hao. Thời gian minh họa.</span>
+   <a id="chapter8" target="_blank" rel="noopener noreferrer">Chương 2 ↗</a><a id="adi8" target="_blank" rel="noopener noreferrer">Analog Devices ↗</a>
+  </div>
+ </div>
+</dialog>
 </body>
 </html>

@@ -1,0 +1,39 @@
+/* Desktop presentation */
+#dial6{position:absolute;left:50%;top:50%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;opacity:.54;will-change:transform;pointer-events:none}
+#dial6:before,#dial6:after{position:absolute;content:"";inset:0;border-radius:inherit}
+#dial6:before{background:repeating-conic-gradient(var(--light) 0deg .22deg,transparent .22deg 30deg),repeating-conic-gradient(#8bd6ee76 0deg .12deg,transparent .12deg 3deg);mask:radial-gradient(closest-side,transparent 97.5%,#000 98% 99.5%,transparent 100%)}
+#dial6:after{inset:-1%;border:1px solid #63dbe427;border-top-color:#76f6ee8a;border-bottom-color:#76f6ee8a;transform:rotate(-41deg)}
+#filmObject{mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent);mask-composite:add}
+#filmObject img{mask-image:radial-gradient(ellipse,#000 35%,transparent 72%)}
+#sceneName em{animation:none}
+#hanh-trinh .film-chapters button[aria-pressed=true] i:after{left:0;transform:translateX(calc((100% - 7px) * var(--k)));width:100%;height:7px;box-shadow:none;background:radial-gradient(circle at 3.5px 50%,white 0 2px,var(--light) 2.5px 3.5px,transparent 3.6px);border-radius:0;pointer-events:none}
+.film-chapters{overflow:clip}.film-chapters i{overflow:visible}.film-chapters button{overflow:clip}
+#play6[aria-pressed=true],#expand6:hover,#play6:hover{color:var(--light);background:#71ffd914;border-color:#71ffd966}
+.film-steps button .ico{width:18px;height:18px}
+#expand6{margin-right:12px}
+#play6 .ico{width:16px}
+#meter6,#test6{font:12px var(--mono);color:var(--light)}
+#test6{width:auto;padding:0 14px;border-radius:30px}
+#hanh-trinh .film{outline:0}
+html.show6{overflow:hidden}
+.show6 #header,.show6 .scene-actions{display:none}
+.show6 .film,.film:fullscreen{position:fixed;inset:0;z-index:70;width:100vw;height:100dvh;--film-top:3vh;padding-bottom:4vh}
+.show6 #filmHint span{font-size:0}
+.show6 #filmHint span:after{content:"←  →  Chuyển cảnh     ·     Esc  Thoát";white-space:pre;font-size:.88rem}
+@media(min-width:1500px){
+ .film :is(.film-rail,.film-body){width:min(86vw,2460px)}
+ #sceneName{font-size:clamp(70px,4.65vw,134px)}
+ #sceneCaption{font-size:clamp(20px,1.15vw,34px)}
+ .scene-actions>*,.film-chapters button{font-size:clamp(16px,1.02vw,27px)}
+ .scene-tag,#filmHint{font-size:clamp(15px,.9vw,22px)}
+ .film-steps button{width:clamp(45px,2.95vw,74px);height:clamp(45px,2.95vw,74px)}
+ .film-steps button .ico{width:45%;height:45%}
+ .film-chapters button{min-height:clamp(55px,5vh,105px)}
+}
+@media(min-width:970px) and (max-height:760px){
+ #sceneName{font-size:min(4.7vw,8.3vh);margin:.3em 0}
+ #sceneCaption{font-size:min(1.26vw,2.5vh)}
+ .film{padding-bottom:2vh}
+ .scene-actions{margin-top:1.2vh}
+}
+@media(max-width:680px){#filmHint{display:none}.rail-meta{justify-content:center}#meter6{display:none}}
